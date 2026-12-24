@@ -1,0 +1,55 @@
+dsh-fishbowl (鱼缸)
+Copyright (c) 2026 Je-y
+
+This project is dual-licensed by component:
+
+1. Code — MIT License
+   Applies to the plugin source code (JavaScript, JSON, configuration, and scripts).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Character and visual assets — CC BY-NC-SA 4.0
+   Applies to the little whale/fish character (including the inline SVG bubble
+   component), wallpaper/splash videos, illustrations, stickers, and other
+   visual media produced for this project, unless a file or section states
+   otherwise.
+
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International:
+   https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+   - Attribution is required.
+   - Commercial use is not permitted.
+   - Derivative works must be shared under the same license.
+
+   The DeepSeek whale-girl character is based on 「溟月」 (上善无形) and the maid
+   whale-girl reference by ZipZipPipe; attribution is provided in README.md and
+   the plugin's detail page.
+
+3. Third-party fonts and media
+   - Xiaolai (小赖字体), Noto Sans SC, and Inter are distributed under the SIL
+     Open Font License 1.1; their license texts are included with the font pack
+     (fonts/OFL-*.txt).
+   - Third-party videos and other works credited in README.md (including the
+     late-night splash wallpaper by @我是个智脏 and the grass tease clips by
+     @Lilliamio) remain the property of their respective authors and are used
+     with attribution in this non-commercial fan work. If a rights holder
+     objects, the material can be removed on request.
+
+This project is a non-commercial fan work. Some visuals were generated with
+the assistance of AI models. No endorsement by DeepSeek or any third party is
+implied.
