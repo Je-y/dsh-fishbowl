@@ -1,20 +1,45 @@
-# dsh-fishbowl（鱼缸）
+# 鱼缸（dsh-fishbowl）
 
 > 她在屏幕里。
 
-「鱼缸」是 DeepSeek Harness 的插件：壁纸、开屏（V1–V5 + 群主插播）、手机专场、扔纸、图鉴、待办与灵感、设置页与时间光线，一包装好。
+鱼缸是一个 DeepSeek Harness 插件：壁纸、开屏（V1–V5 + 群主插播）、手机专场、扔纸、图鉴、待办与灵感、设置页和时间光线，都在一个插件里。她在你的 DSH 壁纸里待着，你忙的时候自己玩，闲下来会凑过来看看你。
 
-**当前状态**：名称占位仓库。完整插件包（约 693 MiB，lite 约 317 MiB）整理中，暂未上传。
+**0.65.0 已经发布啦**，当前是「核心包 + 按需素材包」的装法：核心包约 24 MB，壁纸片段、开屏、字体和图库在「设置 → 鱼缸 → 素材包」里按需下载，还有 4 Mbps 轻量版可以省空间。
 
-## 计划
+## 安装
 
-- 插件包名：`dsh-fishbowl`
-- 当前版本：`0.64.1`
-- 运行环境：Windows + DeepSeek Harness（安装后需完整重启 DSH）
-- 安装包发布后将在本仓库 Releases 提供下载链接
+1. 到 [Releases](https://github.com/Je-y/dsh-fishbowl/releases/tag/v0.65.0) 下载 `dsh-fishbowl-0.65.0.tgz`
+2. DSH 插件页 → **添加插件**，填本地 tgz 的绝对路径（也可以在有 `dsh` 命令行的终端里安装）
+3. 装完完整重启一次 DSH
+4. 打开 **设置 → 鱼缸 → 素材包**，点「一键装好（当前主题）」
 
-## 许可
+命令行大概是这个样子：
 
-- 代码：MIT
-- 小胖鱼形象：CC BY-NC-SA 4.0（基于「溟月」上善无形 与女仆鲸鱼娘 ZipZipPipe）
-- 二创与素材来源详见插件详情页与 README
+```bash
+dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
+```
+
+运行环境：Windows 10/11 + DSH 桌面版 0.2.x / 0.3.x。素材装在本机 `~/.dsh/wallpaper/`（这台电脑上指向的壁纸数据目录），不会上传。
+
+## 0.65.0 更新
+
+- 待机小剧本新增「看书」「玩掌机」，深浅主题各一套
+- 浅色主题可读性修了一轮：遮罩强度全范围可调（0 原片 / 35% 推荐 / 100% 全遮）；侧栏、弹窗和助手消息气泡都有了可读底色，新增「助手消息气泡底」开关
+- 核心包瘦身到约 24 MB；素材包支持一键装好、自动选当前主题的壁纸、自动打开跟随对话状态，支持轻量版
+- 适配 DSH 0.3：设置页「请求不被信任」、插件页关掉插件后整个界面空白的问题都修了
+- 小猫（Gemini / 哈基米）口头禅换成「极其」和「喵~」；「关于」里作者和二创署名分开，作者卡片加上 GitHub 链接和小绿龙比心
+
+更细的更新记录在 [CHANGELOG](CHANGELOG.md)。
+
+## 作者
+
+作者：Je-y · [GitHub](https://github.com/Je-y) · [B 站主页](https://space.bilibili.com/128788698)
+
+## 二创与致谢
+
+- 小胖鱼形象基于「溟月」（上善无形）与女仆鲸鱼娘（ZipZipPipe），CC BY-NC-SA 4.0：署名、非商用、衍生作品同协议
+- 最早插件的灵感来自 [BV1z2JQ6hE38](https://www.bilibili.com/video/BV1z2JQ6hE38)
+- 小赖字体（Xiaolai）：感谢作者大大，SIL Open Font License 1.1
+- 深夜启动壁纸：[@我是个智脏](https://www.bilibili.com/opus/1283958878107598851?spm_id_from=333.1387.0.0)
+- 草☘️の捣乱：[@Lilliamio](https://www.bilibili.com/video/BV1fcM36SEZH)
+- 本插件为非商用同人二创作品，部分画面由 AI 模型辅助生成，仅作交流与分享；第三方素材版权归原作者，如原作者有异议可联系移除
