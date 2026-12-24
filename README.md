@@ -46,7 +46,7 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 ## 作者
 
 作者：Je-y · [GitHub](https://github.com/Je-y) · [B 站主页](https://space.bilibili.com/128788698)
-插件从最早的一张DSH动态壁纸，到这版互动系统，前后花了小一个月慢慢打磨出来的，做了N版调整，很多细节和灵感都是过程中不断完善的，喜欢的友友门点个小星星（*＾-＾*）~
+- 插件从最早的一张DSH动态壁纸，到这版互动系统，前后花了小一个月慢慢打磨出来的，做了N版调整，很多细节和灵感都是过程中不断完善的，喜欢的友友门点个小星星（*＾-＾*）~
 
 ## Contributors
 
