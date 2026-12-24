@@ -57,6 +57,7 @@ async function readStored() {
 }
 
 export function applyDexHost(ctx, log = () => {}) {
+  let saveChain = Promise.resolve();
   const handle = async (req, res, peer) => {
     try {
       if (!peer && !isTrustedPanelRequest(req.headers)) { sendJson(res, 403, { ok: false }); return; }
@@ -75,13 +76,19 @@ export function applyDexHost(ctx, log = () => {}) {
       const data = payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object' && !Array.isArray(payload.data)
         ? payload.data : null;
       if (!data) { sendJson(res, 400, { ok: false, error: 'missing data' }); return; }
-      await mkdir(rootDir(), { recursive: true });
-      const text = JSON.stringify(data);
-      const tmp = dexPath() + '.tmp';
-      await writeFile(tmp, text, 'utf8');
-      try { await copyFile(dexPath(), backupPath()); } catch { /* 第一次写没有旧文件 */ }
-      await rename(tmp, dexPath());
-      sendJson(res, 200, { ok: true, at: Date.now() });
+      // 并发保存串行化 + 唯一临时名：多个标签页同时存档不抢同一个 .tmp，也不会互相 rename 失败。
+      const run = async () => {
+        await mkdir(rootDir(), { recursive: true });
+        const text = JSON.stringify(data);
+        const tmp = `${dexPath()}.tmp-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+        await writeFile(tmp, text, 'utf8');
+        try { await copyFile(dexPath(), backupPath()); } catch { /* 第一次写没有旧文件 */ }
+        await rename(tmp, dexPath());
+        return { ok: true, at: Date.now() };
+      };
+      const next = saveChain.then(run, run);
+      saveChain = next.catch(() => {});
+      sendJson(res, 200, await next);
     } catch (e) {
       try { log(`dex backup 失败: ${e?.message || e}`); } catch { /* ignore */ }
       sendJson(res, 500, { ok: false });

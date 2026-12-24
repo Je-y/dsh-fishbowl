@@ -142,7 +142,15 @@ export function apply(ctx, log = () => {}) {
     }
 
     if (url.pathname.startsWith(`${PREFIX}/asset/`)) {
-      const name = decodeURIComponent(url.pathname.slice(`${PREFIX}/asset/`.length));
+      let name;
+      try {
+        name = decodeURIComponent(url.pathname.slice(`${PREFIX}/asset/`.length));
+      } catch {
+        // 地址里有 %ZZ 之类的坏编码：当普通坏请求结束，别抛未捕获异常把请求挂住。
+        res.writeHead(404);
+        res.end();
+        return;
+      }
       if (!ASSET_RE.test(name)) {
         res.writeHead(404);
         res.end();

@@ -247,13 +247,12 @@ async function readState() {
     await ensureDirs();   // 先等素材就位：首次运行时抢先读，会得到「没有壁纸」，页面就把壁纸层藏起来了
     const raw = await readStateRaw();
     const state = { ...DEFAULTS, ...(raw && typeof raw === 'object' ? raw : {}) };
-    const bundled = await bundledGalleryMeta();
-    state.items = enrichGalleryItems(saneItems(state.items), bundled);
-    if (state.items.length === 0) {
-      try {
-        // 图库包按需下载后，首次从运行时 media 扫出来的文件也要补回「大肥鱼 · 深色/浅色」名称。
-        state.items = enrichGalleryItems(await listItems({ items: [] }), bundled);
-      } catch { /* ignore */ }
+    // 图库以运行时 media/ 里的真实文件为准：导入、装图库包或手动复制素材后，
+    // state.json 可能还没有对应条目；只读 state 会让列表能看到但播放/选中/删除找不到。
+    try {
+      state.items = await listItems({ ...state, items: saneItems(state.items) });
+    } catch {
+      state.items = enrichGalleryItems(saneItems(state.items), await bundledGalleryMeta());
     }
     if (!state.activeId && state.items.length > 0) state.activeId = state.items[0].id;
     state.enabled = state.enabled !== false;
@@ -600,10 +599,13 @@ export function apply(ctx) {
         const out = await withStateLock(async () => {
           const state = await readState();
 
+          // readState 现在会扫到刚写进 media/ 的这个新文件；查重必须排除它自己，
+          // 否则空图库第一次导入会被误判成「已有同一个视频」并删掉。
+          const prior = state.items.filter((it) => it.id !== id && it.file !== file);
           // 同一个文件导第二遍：复用已有条目，别在图库里留两条一模一样的。
-          let existing = state.items.find((it) => it.sha256 === sha256);
+          let existing = prior.find((it) => it.sha256 === sha256);
           if (!existing) {
-            for (const it of state.items) {
+            for (const it of prior) {
               if (it.sha256) continue;
               try {
                 const h = await hashFile(join(mediaDir(), it.file));
@@ -616,10 +618,11 @@ export function apply(ctx) {
                 /* 读不到就跳过 */
               }
             }
-            if (existing) await writeState({ ...state, items: state.items });
+            if (existing) await writeState({ ...state, items: [...prior, existing] });
           }
           if (existing) {
             await rm(target, { force: true }).catch(() => {});
+            state.items = saneItems(prior);
             state.activeId = existing.id;
             state.enabled = true;
             await writeState(state);
@@ -632,7 +635,7 @@ export function apply(ctx) {
           }
 
           state.items = saneItems([
-            ...state.items,
+            ...prior,
             { id, file, name: rawName || file, size, addedAt: new Date().toISOString(), sha256 },
           ]);
           state.activeId = id;
