@@ -163,13 +163,31 @@ async function officialHashes() {
   } catch { officialCache = new Map(); }
   return officialCache;
 }
+/** packs.json 里所有素材包（含完整/轻量）登记过的「路径 → 官方 sha256 集合」。
+ *  手动解压的官方文件没有安装记录，旧版 official.json 也没收录 splash/fonts；
+ *  删除和换版本时用它识别，避免把官方素材当成用户自换文件。 */
+function manifestFileHashes(manifest) {
+  const out = new Map();
+  for (const pack of manifest?.packs || []) {
+    for (const f of pack.files || []) {
+      const rel = String(f?.path || '');
+      const hash = String(f?.sha256 || '').toLowerCase();
+      if (!rel || !hash) continue;
+      let set = out.get(rel);
+      if (!set) out.set(rel, set = new Set());
+      set.add(hash);
+    }
+  }
+  return out;
+}
+
 function officialKeyFor(rel) {
   const safe = safeRel(rel);
   if (safe.startsWith('segments/')) return safe;
   if (safe.startsWith('media/')) return 'gallery/' + safe.slice('media/'.length);
   return '';
 }
-async function isOfficialExisting(root, rel, packId, reg) {
+async function isOfficialExisting(root, rel, packId, reg, manifestHashes = null) {
   const target = destFor(root, rel);
   const info = await stat(target).catch(() => null);
   if (!info || !info.isFile()) return { exists: false };
@@ -181,6 +199,8 @@ async function isOfficialExisting(root, rel, packId, reg) {
     if (h && String(h).toLowerCase() === hash) { recorded = true; break; }
   }
   if (recorded) return { exists: true, official: true, hash };
+  const known = manifestHashes?.get(rel);
+  if (known && known.has(hash)) return { exists: true, official: true, hash };
   const key = officialKeyFor(rel);
   const history = key ? await officialHashes() : null;
   if (history && history.has(key) && history.get(key).has(hash)) return { exists: true, official: true, hash };
@@ -354,7 +374,7 @@ export function createPacksHost(opts = {}) {
     return { ok: true, version: manifest.plugin || manifest.version || '', packs };
   }
 
-  async function runInstall(pack, job, base, pluginVersion = '') {
+  async function runInstall(pack, job, base, pluginVersion = '', manifestHashes = null) {
     const root = rootDir();
     const work = join(root, '.packs-tmp', `${pack.id}-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`);
     const archive = join(work, pack.file);
@@ -385,7 +405,7 @@ export function createPacksHost(opts = {}) {
         const src = destFor(extractDir, f.path);
         const dst = destFor(root, f.path);
         const srcHash = f.sha256 || await hashFile(src);
-        const old = await isOfficialExisting(root, f.path, pack.id, reg);
+        const old = await isOfficialExisting(root, f.path, pack.id, reg, manifestHashes);
         if (old.exists) {
           if (old.hash === srcHash) {
             await rm(dst, { force: true });
@@ -445,7 +465,7 @@ export function createPacksHost(opts = {}) {
         const job = { id, status: 'downloading', received: 0, total: pack.size || 0, startedAt: Date.now(), error: '', backedUp: 0 };
         jobs.set(id, job);
         busy = true;
-        void runInstall(pack, job, base, manifest.plugin || manifest.version || '').finally(() => { busy = false; });
+        void runInstall(pack, job, base, manifest.plugin || manifest.version || '', manifestFileHashes(manifest)).finally(() => { busy = false; });
         sendJson(res, 200, { ok: true, job });
       } catch (e) { sendJson(res, 500, { ok: false, error: String(e?.message || e) }); }
       return;
@@ -462,6 +482,7 @@ export function createPacksHost(opts = {}) {
         if (active && (active.status === 'downloading' || active.status === 'extracting')) { sendJson(res, 409, { ok: false, error: '还在下载/解压，先等它结束' }); return; }
         const root = rootDir();
         const reg = await readRegistry(root);
+        const manifestHashes = manifestFileHashes(manifest);
         let stuck = 0, kept = 0;
         const removed = new Set();
         for (const f of pack.files) {
@@ -472,7 +493,10 @@ export function createPacksHost(opts = {}) {
           const recorded = reg?.packs?.[id]?.files?.[f.path];
           const key = officialKeyFor(f.path);
           const history = key ? await officialHashes() : null;
-          const official = (recorded && recorded.toLowerCase() === mine) || (history && history.has(key) && history.get(key).has(mine));
+          const known = manifestHashes.get(f.path);
+          const official = (recorded && recorded.toLowerCase() === mine)
+            || (known && known.has(mine))
+            || (history && history.has(key) && history.get(key).has(mine));
           if (!official) { kept += 1; continue; }   // 用户换过的文件不删
           try { await rm(target, { force: true }); removed.add(f.path); }
           catch { stuck += 1; }
