@@ -8,7 +8,7 @@
 
 **0.65.0 已经发布啦**，当前是「核心包 + 按需素材包」的装法：核心包约 24 MB，壁纸片段、开屏、字体和图库在「设置 → 鱼缸 → 素材包」里按需下载，还有 4 Mbps 轻量版可以省空间。
 
-## 宣传图
+## 一些概念图~
 
 ![鱼缸封面：她住在你的 DSH 壁纸里](docs/gallery/01-cover.jpg)
 ![你发出消息，她转身去忙](docs/gallery/02-sent.jpg)
@@ -17,7 +17,7 @@
 在线互动预览：[je-y.github.io/dsh-fishbowl](https://je-y.github.io/dsh-fishbowl/)
 
 
-## 安装
+## 安装（觉得麻烦可以让你的大肥鱼帮你装）
 
 1. 到 [Releases](https://github.com/Je-y/dsh-fishbowl/releases/tag/v0.65.0) 下载 `dsh-fishbowl-0.65.0.tgz`
 2. DSH 插件页 → **添加插件**，填本地 tgz 的绝对路径（也可以在有 `dsh` 命令行的终端里安装）
@@ -49,7 +49,8 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 ## Contributors
 
 - **Je-y** — 作者
-- **小钰**（AI 助手）— 一起写代码、改文案、做测试和发版
+- **小钰**（DSH AI 助手）— 一起写代码、改文案、做测试和发版
+- **小克**（claude AI 助手）— 灵感讨论及最终代码评审
 
 ## 二创与致谢
 
