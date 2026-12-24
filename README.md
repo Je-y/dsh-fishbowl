@@ -59,3 +59,9 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 - 深夜启动壁纸：[@我是个智脏](https://www.bilibili.com/opus/1283958878107598851?spm_id_from=333.1387.0.0)
 - 草☘️の捣乱：[@Lilliamio](https://www.bilibili.com/video/BV1fcM36SEZH)
 - 本插件为非商用同人二创作品，部分画面由 AI 模型辅助生成，仅作交流与分享；第三方素材版权归原作者，如原作者有异议可联系移除
+
+## 许可
+
+- 代码：MIT。
+- 小胖鱼形象、壁纸与开屏等视觉素材：CC BY-NC-SA 4.0（另有署名的第三方素材除外）。
+- 转载、改包或再分发请保留 [NOTICE.md](NOTICE.md)、[LICENSE](LICENSE) 以及本页的作者、来源和第三方署名；未经许可，请勿去掉作者与来源后以自己名义推广，也不要暗示 Je-y、DeepSeek 或相关方的官方背书。
