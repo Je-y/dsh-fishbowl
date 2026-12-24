@@ -46,6 +46,11 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 
 作者：Je-y · [GitHub](https://github.com/Je-y) · [B 站主页](https://space.bilibili.com/128788698)
 
+## Contributors
+
+- **Je-y** — 作者
+- **小钰**（AI 助手）— 一起写代码、改文案、做测试和发版
+
 ## 二创与致谢
 
 - 小胖鱼形象基于「溟月」（上善无形）与女仆鲸鱼娘（ZipZipPipe），CC BY-NC-SA 4.0：署名、非商用、衍生作品同协议
