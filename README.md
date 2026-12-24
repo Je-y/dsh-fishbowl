@@ -8,6 +8,15 @@
 
 **0.65.0 已经发布啦**，当前是「核心包 + 按需素材包」的装法：核心包约 24 MB，壁纸片段、开屏、字体和图库在「设置 → 鱼缸 → 素材包」里按需下载，还有 4 Mbps 轻量版可以省空间。
 
+## 预览
+
+![鱼缸封面：她住在你的 DSH 壁纸里](docs/gallery/01-cover.jpg)
+![你发出消息，她转身去忙](docs/gallery/02-sent.jpg)
+![偷吃](docs/gallery/05-eat.jpg)
+
+更多截图和动图见 [在线预览](https://je-y.github.io/dsh-fishbowl/)。
+
+
 ## 安装
 
 1. 到 [Releases](https://github.com/Je-y/dsh-fishbowl/releases/tag/v0.65.0) 下载 `dsh-fishbowl-0.65.0.tgz`
