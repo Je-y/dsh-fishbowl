@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "activeId": "95f0b72b2f684d3a849551f014534b94",
+  "opacity": 0.8,
+  "dim": 0.3,
+  "blur": 0,
+  "fit": "cover",
+  "rate": 1,
+  "chrome": true,
+  "states": true,
+  "items": [
+    {
+      "id": "95f0b72b2f684d3a849551f014534b94",
+      "file": "95f0b72b2f684d3a849551f014534b94.mp4",
+      "name": "大肥鱼 · 深色",
+      "desc": "深色主题推荐 · 黑底星空，原片直出",
+      "size": 19430579,
+      "addedAt": null,
+      "sha256": "94bbe5b5fa644901be69e2655753291ad4312f3fb53161235e26dfc301ff4b7e"
+    },
+    {
+      "id": "bb380d3c4f2349909a4c354eccf79258",
+      "file": "bb380d3c4f2349909a4c354eccf79258.mp4",
+      "name": "大肥鱼 · 浅色",
+      "desc": "浅色主题推荐 · #F3F6FA 淡冷灰底，原生渲染不抠像",
+      "size": 17503125,
+      "addedAt": null,
+      "sha256": "d843ab25a6ba0e33a52c606e3623d435ebf49dfa95976a8983ff40af5136622e"
+    }
+  ]
+}

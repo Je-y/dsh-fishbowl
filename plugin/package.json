@@ -1,0 +1,85 @@
+{
+  "name": "dsh-fishbowl",
+  "version": "0.65.0",
+  "description": "鱼缸：她在屏幕里。壁纸、开屏（V1–V5 + 群主插播）、手机专场、扔纸、图鉴、待办与灵感、设置页重做与时间光线，核心安装 + 素材按需下载。",
+  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "author": "jey",
+  "homepage": "https://github.com/Je-y/dsh-fishbowl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Je-y/dsh-fishbowl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Je-y/dsh-fishbowl/issues"
+  },
+  "icon": "./docs/assets/icon.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "wallpaper",
+    "splash",
+    "aquarium"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./docs/assets/icon.png"
+  },
+  "files": [
+    "index.js",
+    "panel-trust.js",
+    "splash-host.js",
+    "wallpaper-host.js",
+    "context-host.js",
+    "toss-host.js",
+    "notify-host.js",
+    "phone-host.js",
+    "todo-host.js",
+    "todo-store.js",
+    "idea-host.js",
+    "idea-store.js",
+    "aquarium-settings.js",
+    "dex-host.js",
+    "packs-host.js",
+    "packs.json",
+    "client.js",
+    "phone-ui",
+    "cordis.patch.yml",
+    "locale",
+    "docs/plugin-detail.zh.md",
+    "docs/plugin-detail.en.md",
+    "docs/assets",
+    "assets/official.json",
+    "assets/state.json",
+    "assets/chat",
+    "assets/idle-crawler",
+    "assets/phone",
+    "assets/phone-covers",
+    "assets/stickers",
+    "assets/svg",
+    "assets/toss",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:packs": "node scripts/build-packs.mjs"
+  }
+}

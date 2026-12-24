@@ -1,0 +1,1156 @@
+{
+  "plugin": "0.65.0",
+  "baseUrl": "https://github.com/Je-y/dsh-fishbowl/releases/download/v0.65.0",
+  "packs": [
+    {
+      "id": "segments-dark",
+      "name": "深色壁纸包",
+      "desc": "深色主题的全部壁纸片段：待机、睡觉、离开/回来、偷看、零食、手机展示、看书和玩掌机。",
+      "file": "dsh-fishbowl-segments-dark-0.65.0.tar.gz",
+      "size": 339113938,
+      "sha256": "67d06b9982fcc9d9fc8970793ba81f33d9d2796a6208bef41c538e6861c3586d",
+      "files": [
+        {
+          "path": "segments/book-enter.mp4",
+          "size": 5897563,
+          "sha256": "cec811dd792aa6d2af046b05bb4e5343e5eb0fc6d28417a243c7eb47bc598a1b"
+        },
+        {
+          "path": "segments/book-exit.mp4",
+          "size": 5859834,
+          "sha256": "db32f9d91da65c4b46baf37d1ab541dfd9ccfd27eb0a01a2e3fab81bb6ba98ad"
+        },
+        {
+          "path": "segments/book-loop.mp4",
+          "size": 7055399,
+          "sha256": "2d7d6fb5c019fa7e126b0ae3732219203a0d916b4c65566f84fad84bab2f359e"
+        },
+        {
+          "path": "segments/bored-b.mp4",
+          "size": 9825081,
+          "sha256": "e4d6579a0d0982a97fcfeb84cfd8edb3e0a380b103bc59f3a75ea54d3c0e7714"
+        },
+        {
+          "path": "segments/empty.mp4",
+          "size": 536565,
+          "sha256": "d6dbd5a3393b75715a74033d5945660e41b99ffc18d9170ddab9d709a37bfb2a"
+        },
+        {
+          "path": "segments/game-enter.mp4",
+          "size": 6195110,
+          "sha256": "f475b1827b343ddbd568b937fa57cf4be0ae1c03405a637bbfdcef121e4a78e1"
+        },
+        {
+          "path": "segments/game-exit.mp4",
+          "size": 6199136,
+          "sha256": "6c4a57a2d198d212a34dfa5eef7499736b0d5e558a68cf4923b31a8df04f3b12"
+        },
+        {
+          "path": "segments/game-loop.mp4",
+          "size": 6161993,
+          "sha256": "1ee12d069a55e677d2d17c1ba5099451be3ac87d64d891f69120d6781a448c6c"
+        },
+        {
+          "path": "segments/game-react.mp4",
+          "size": 8596514,
+          "sha256": "4055208d82f8ac01e694870419da5ac13e868e7cba87b633263a168efa7f73da"
+        },
+        {
+          "path": "segments/idle.mp4",
+          "size": 7634202,
+          "sha256": "89cd2ebf2e8ad7b3188430de2d5a780d20961ad087c36987882262980bcf1cd8"
+        },
+        {
+          "path": "segments/leave-sad.mp4",
+          "size": 4748115,
+          "sha256": "4e2f1a5bd0b78fcd2b4a60a33ac9717f370cad28008a4c4eed8155f49f5bd275"
+        },
+        {
+          "path": "segments/leave.mp4",
+          "size": 5011703,
+          "sha256": "510a09b79367dcfe52cd0198c87cf685baacc132f6729bdad1befa4486e9d81b"
+        },
+        {
+          "path": "segments/note-gasp.mp4",
+          "size": 6353911,
+          "sha256": "3b0e744924c8ca939261e3515f50b31df05b6141b73e02cb33da9c06cf37e2cb"
+        },
+        {
+          "path": "segments/note-write-fish.mp4",
+          "size": 12108103,
+          "sha256": "3fab56a430d56a207ed6e43de79953e82dca1bfb77cc4792a006c55eedc853ee"
+        },
+        {
+          "path": "segments/note-write.mp4",
+          "size": 33461000,
+          "sha256": "d29b5f19cbf2c3bd3f895b0b3ee4fc85cab87b1c5bcbdf2da63b79365a26854a"
+        },
+        {
+          "path": "segments/peek-back.mp4",
+          "size": 4060920,
+          "sha256": "fe1ef7204daff3c678f47c195e663c2a3156a17de7bd823e5a21d2702b18221c"
+        },
+        {
+          "path": "segments/peek-hold.mp4",
+          "size": 8088652,
+          "sha256": "8f484521fe18209d6f977cd94ffab7235491f39d3bc8f067b9c67195b070f224"
+        },
+        {
+          "path": "segments/peek-in.mp4",
+          "size": 4092958,
+          "sha256": "7bd5c261e76ce143abbb2107ee14c387f934b39ba6fcdaa7b39e6e846491f4e1"
+        },
+        {
+          "path": "segments/phone-enter.mp4",
+          "size": 7865118,
+          "sha256": "9079397deff3ff1aac86f23683ba10c9ba451fef9c8ad3f0bcf4c4c29797b72b"
+        },
+        {
+          "path": "segments/phone-exit.mp4",
+          "size": 6297746,
+          "sha256": "f5423892bd9a2d35e1f5a9ab7423a96f1d08490a02f05d8fbbf96bdd66ad9aca"
+        },
+        {
+          "path": "segments/phone-loop1.mp4",
+          "size": 9021642,
+          "sha256": "8c6a7d56f1c740bda11d095a3d0b387ae4587e9c19c3425d7e8d7319ba2be652"
+        },
+        {
+          "path": "segments/phone-loop2-glow.mp4",
+          "size": 8906811,
+          "sha256": "23c9450a42883f0aa4df4fd49471e2058031211fb745ffe22d15175a937a86da"
+        },
+        {
+          "path": "segments/phone-react-giggle.mp4",
+          "size": 4833941,
+          "sha256": "a5151e2a64b3593b7fe5b1ef520c3fe51a1e8bdc38b7e39d71d03c63763c0a23"
+        },
+        {
+          "path": "segments/phone-react-huff-type.mp4",
+          "size": 5526087,
+          "sha256": "93cb5c6fbee74a8b8ed1afe65926c76058b9e23db7e0d6d8d482920753a534ee"
+        },
+        {
+          "path": "segments/phone-react-hungry.mp4",
+          "size": 4733966,
+          "sha256": "5f8be2821c3bca8ba06c9d5ef2e58a9b332c7ceff27460b51406172072d2cf18"
+        },
+        {
+          "path": "segments/phone-react-sad.mp4",
+          "size": 4196888,
+          "sha256": "3c6b2e2f1d0ad8cbe2d982830e777f57443335faa966cfb6b2c9df0caccf4bdb"
+        },
+        {
+          "path": "segments/phone-react-smirk-type.mp4",
+          "size": 5551314,
+          "sha256": "50ac9adbb18b9d3af6d6fdec7b3a6da878262862191dc64b0f9c6569c9ec6a45"
+        },
+        {
+          "path": "segments/phone-show-from-idle.mp4",
+          "size": 5077963,
+          "sha256": "0d81ee5c764d535f9b2242b70a35fc853bda9a8e1c12afa2c8e1b0de8b1c1f48"
+        },
+        {
+          "path": "segments/phone-show-in.mp4",
+          "size": 4780717,
+          "sha256": "5f597aa0fba0033c215e551274db8c0b0b96f74cd0d277a6461988f2ee0ffae3"
+        },
+        {
+          "path": "segments/phone-show-loop.mp4",
+          "size": 7704229,
+          "sha256": "6a2fce40ef7a0d43d6c8edcdcaae033c07a8cbd31da3d797a5b5996a1303c2c9"
+        },
+        {
+          "path": "segments/phone-show-near-loop.mp4",
+          "size": 7644921,
+          "sha256": "093795d3784e23a32f43c60ecb72842f67f5b3cb800d4f461c62f7def14e59b4"
+        },
+        {
+          "path": "segments/phone-show-near-putaway.mp4",
+          "size": 7658771,
+          "sha256": "d15d9a4663f969ee5af866577b4b3190e21ad8b5230fe29f9e8057cf5b734cae"
+        },
+        {
+          "path": "segments/phone-show-near.mp4",
+          "size": 4353981,
+          "sha256": "4f85a9212456da4dc7cf4139a4b2460efb77929c6ed3604147a39c896ecf5162"
+        },
+        {
+          "path": "segments/phone-show-putaway.mp4",
+          "size": 7397550,
+          "sha256": "00944a8dc662bc0f757684ab2fb909575c39184e566311d91b6852fda8c9502b"
+        },
+        {
+          "path": "segments/pout.mp4",
+          "size": 3738257,
+          "sha256": "2011716d11d153246d51fd2c8ae8ff4c062bfbaf0ba2130237b13f5345c91ae2"
+        },
+        {
+          "path": "segments/pull.mp4",
+          "size": 5897900,
+          "sha256": "96e713ea63fb966278f0a3ff0f9bbc8810e7c14c59b69299bc2c160de33ec25b"
+        },
+        {
+          "path": "segments/return-paper.mp4",
+          "size": 8792653,
+          "sha256": "8cfdca107348993d247183a6cf497fba90f96ac77dc251285a5884f0c965f308"
+        },
+        {
+          "path": "segments/return.mp4",
+          "size": 4755444,
+          "sha256": "09b9ee59a73957f2a35a2827e0e7c5e239b06f8a4bf008ecc9491b0d4a0d813c"
+        },
+        {
+          "path": "segments/sleep.mp4",
+          "size": 6656411,
+          "sha256": "db40c71d5caabc0a982344364e7d719cb08808c6fc92d6582ca0500570bb9d90"
+        },
+        {
+          "path": "segments/snack.mp4",
+          "size": 18618124,
+          "sha256": "cb86d96fdc70aabd4c2e5496147ef30243c80886a594afac0fb573adfaa3c049"
+        },
+        {
+          "path": "segments/tease-hold.mp4",
+          "size": 12258683,
+          "sha256": "fade1aa7128e741fa85c6f678972002fcafb5682482b9d11336be7c0af50a411"
+        },
+        {
+          "path": "segments/tease-in.mp4",
+          "size": 3089122,
+          "sha256": "af9bcd20f3997968c7e3de4c6c39442df3439e23cf398c6adf3d5f40ec8bf436"
+        },
+        {
+          "path": "segments/tease-loop.mp4",
+          "size": 8307910,
+          "sha256": "fae3f2936d84892c1433c19162b9936dcfd07d8d7737bebba534bea98ac603a3"
+        },
+        {
+          "path": "segments/tease-out.mp4",
+          "size": 3127656,
+          "sha256": "a8fccad2356741c28853f454a66b5b360a65bb3ee4abc898d4423e473798d5c6"
+        },
+        {
+          "path": "segments/wake.mp4",
+          "size": 4180101,
+          "sha256": "5c8b612b3613e194a14755efb0b88f82076766c946a91e68272c8362dd7f99dd"
+        },
+        {
+          "path": "segments/yawn.mp4",
+          "size": 16305675,
+          "sha256": "36a3ad8341e6e97aef6975baaab3ba3a734da4685d9269e3da41f63e9bd1b3a3"
+        }
+      ]
+    },
+    {
+      "id": "segments-light",
+      "name": "浅色壁纸包",
+      "desc": "浅色主题（白底）的全部 -w 片段；用浅色壁纸时下载。",
+      "file": "dsh-fishbowl-segments-light-0.65.0.tar.gz",
+      "size": 370596210,
+      "sha256": "ad1a263f463204c82218f679b3f8ddd0972512b4f18abcd29ca1bf1e3fe33a67",
+      "files": [
+        {
+          "path": "segments/book-enter-w.mp4",
+          "size": 7193224,
+          "sha256": "70ee1a1816ba5deebc9ccc25bd030b21400845ecc0bdfd0c30f5c0b07217e953"
+        },
+        {
+          "path": "segments/book-exit-w.mp4",
+          "size": 6927444,
+          "sha256": "29e5d0ef73cd99eaf84a40d480a593f01d25c2753137be40a2eb9078023aea58"
+        },
+        {
+          "path": "segments/book-loop-w.mp4",
+          "size": 8949426,
+          "sha256": "229ec9b9fa66760a7ba8636f2c24b62c1ec57f26f786dd6b272be14eb28bb1a1"
+        },
+        {
+          "path": "segments/bored-b-w.mp4",
+          "size": 10175930,
+          "sha256": "e37f89b4233ad7874de8bb5d6bc1937b9b59fa5d23586102649b02468391a86b"
+        },
+        {
+          "path": "segments/empty-w.mp4",
+          "size": 21824,
+          "sha256": "9baababc7363816ef10910d3f7bb46825d05ccf1f8f82fe882f7fecdfdfc097f"
+        },
+        {
+          "path": "segments/game-enter-w.mp4",
+          "size": 7915647,
+          "sha256": "e7a7d5f6ac03974aaa343f330fbb3550ceeee77b366ff48c4c9f467a08d19608"
+        },
+        {
+          "path": "segments/game-exit-w.mp4",
+          "size": 7925228,
+          "sha256": "c870b0c4a84c63e557526997d1909e9f7f937c09525a4958e6a4e880acf074a4"
+        },
+        {
+          "path": "segments/game-loop-w.mp4",
+          "size": 7678913,
+          "sha256": "66474dc04d2053bc404b1293a5d53463b2ac565d8d702bf52e090781efc31e35"
+        },
+        {
+          "path": "segments/game-react-w.mp4",
+          "size": 9906207,
+          "sha256": "a547ed31c3a7c04a0f37a069db25d871204a0a5d304f511f69f4b6b4e8176912"
+        },
+        {
+          "path": "segments/idle-w.mp4",
+          "size": 13184517,
+          "sha256": "77817abdac2de48be485283da2b32b2f5f15df70eef3efec21450709d1fb8dbb"
+        },
+        {
+          "path": "segments/leave-sad-w.mp4",
+          "size": 4564286,
+          "sha256": "d95ebae39d53ac5f0b15c7f7ab1a56232d98cae3dde2242f555dec579f2b15cf"
+        },
+        {
+          "path": "segments/leave-w.mp4",
+          "size": 3515720,
+          "sha256": "dc73b541d4a9addd7e580ba17b36511567dacf20f485c1958c96ef8ef90982cf"
+        },
+        {
+          "path": "segments/note-gasp-w.mp4",
+          "size": 7391707,
+          "sha256": "1620c7d603106e81aed33275a850d7d8930244774fff01fb5e7bed43d88b1d2d"
+        },
+        {
+          "path": "segments/note-write-fish-w.mp4",
+          "size": 14258619,
+          "sha256": "2c8621fea7fc7628a2f17ac834441d415b7601fe22895791e456df0477f5bf43"
+        },
+        {
+          "path": "segments/note-write-w.mp4",
+          "size": 14295878,
+          "sha256": "c5547b05d478689c9079f043d92d322e26a2e9bec9733b267e3b75775554b153"
+        },
+        {
+          "path": "segments/peek-back-w.mp4",
+          "size": 5135104,
+          "sha256": "4c4f5feb7fd99025b5174626fcfd04b404a76b193db7a4ba4aeb0d674ce1678b"
+        },
+        {
+          "path": "segments/peek-hold-w.mp4",
+          "size": 9477098,
+          "sha256": "3492bfe9bac428ef23d1bc8800678a1cfa4dcea64e20507517f437c450c3ce5d"
+        },
+        {
+          "path": "segments/peek-in-w.mp4",
+          "size": 5143688,
+          "sha256": "41b99aa267911488ab3f32598ba711bd9301188a6376f2c4fef34b7ce96c973f"
+        },
+        {
+          "path": "segments/phone-enter-w.mp4",
+          "size": 9430336,
+          "sha256": "d834ba6030a5f39fea9e38b444fd78844dc60d3e33ba448ce99727a4dec45b70"
+        },
+        {
+          "path": "segments/phone-exit-w.mp4",
+          "size": 7716597,
+          "sha256": "b2421044a33834c2a9a556bebe4c151446f26307afe76eb3f6e7068947d2fe22"
+        },
+        {
+          "path": "segments/phone-loop1-w.mp4",
+          "size": 10613515,
+          "sha256": "66e93e50f09b15f8eb3aac3fc407b2f39cb99a41104711daaba1d2603f06275b"
+        },
+        {
+          "path": "segments/phone-loop2-glow-w.mp4",
+          "size": 10263978,
+          "sha256": "63a470756108983277ca39167ef322c439b2167f3741fe053a5aedd238ec948f"
+        },
+        {
+          "path": "segments/phone-react-giggle-w.mp4",
+          "size": 5624648,
+          "sha256": "5918c42b0a35d74efe2ad158af0b9425c9102b731ac1cb4a5adad8f9b2607c5b"
+        },
+        {
+          "path": "segments/phone-react-huff-type-w.mp4",
+          "size": 6536581,
+          "sha256": "b896cfa12e394ce32ad463ad638178e18c06f75cc7bcd9a2b20bf712e8940b58"
+        },
+        {
+          "path": "segments/phone-react-hungry-w.mp4",
+          "size": 5536636,
+          "sha256": "3ab07c8a8586b216ad9cdbaf6ac626cd0f6e18965f3fa11eb1774fd784dd7c53"
+        },
+        {
+          "path": "segments/phone-react-sad-w.mp4",
+          "size": 5202283,
+          "sha256": "11e6dda5bc36d51a3efccff87e4af17a2111b40e4098ef537546afee03136e67"
+        },
+        {
+          "path": "segments/phone-react-smirk-type-w.mp4",
+          "size": 6606995,
+          "sha256": "d9aab706ec54f2d1027797021e31d7d23a604400f9cd320e160fe364ba83eea6"
+        },
+        {
+          "path": "segments/phone-show-from-idle-w.mp4",
+          "size": 5727509,
+          "sha256": "3f9fbdb545bcebc4b0c7e048da7fc3e7596117d5cee3a0f3b160a5b597a6bd5b"
+        },
+        {
+          "path": "segments/phone-show-in-w.mp4",
+          "size": 5311239,
+          "sha256": "fcc7826f60001dcb8607db14a829135a273dcee2e3ab1f69fd30934523068771"
+        },
+        {
+          "path": "segments/phone-show-loop-w.mp4",
+          "size": 8670671,
+          "sha256": "9ef544e41c4e04cefced002a5684a83f2c021facf47299595bd77b66799e7691"
+        },
+        {
+          "path": "segments/phone-show-near-loop-w.mp4",
+          "size": 8505582,
+          "sha256": "8daf94b9a31e7578e5e94b9247827704e1468e626bc052df75e0ebc0a936c2a6"
+        },
+        {
+          "path": "segments/phone-show-near-putaway-w.mp4",
+          "size": 8401643,
+          "sha256": "53d0d3352e9df5cbe0e10fc9a3febfacc78648fd7fb0489cd1f29543bdf0afcd"
+        },
+        {
+          "path": "segments/phone-show-near-w.mp4",
+          "size": 5135067,
+          "sha256": "3546829cdba61f2097e215d7e99432d3a4a5b90504884f2ebb582e107f191e71"
+        },
+        {
+          "path": "segments/phone-show-putaway-w.mp4",
+          "size": 8204643,
+          "sha256": "48de7953694806b290598d7d636a0761ca2b0dc23d5f67e7bae221ea97fb1956"
+        },
+        {
+          "path": "segments/pout-w.mp4",
+          "size": 4179547,
+          "sha256": "df6b171bd831af92750dfa2c990d41d70a27d2325fb25fc4bb151f3251d2795a"
+        },
+        {
+          "path": "segments/pull-w.mp4",
+          "size": 5777410,
+          "sha256": "59a691a8d630f5e29e0eead56f3a52e1f3b8e7c7be41e77c71ce264bc875918c"
+        },
+        {
+          "path": "segments/return-paper-w.mp4",
+          "size": 10363981,
+          "sha256": "95d5c6cfe87d951962b0e008f278fbdce65c6a2ccd711eb042a4f69a7c366ac8"
+        },
+        {
+          "path": "segments/return-w.mp4",
+          "size": 3549455,
+          "sha256": "6b318a61ae67fd767e548c9633ccb9d9bd41bc7c5761040c98e41837233f6514"
+        },
+        {
+          "path": "segments/sleep-w.mp4",
+          "size": 9114225,
+          "sha256": "848dd39f75d9f939ff00f366b86ee7d345bc1889a468884701484e13abaf5456"
+        },
+        {
+          "path": "segments/snack-w.mp4",
+          "size": 22214835,
+          "sha256": "132424337738951e260bc20898e8238a9391a0bc76f786f551c62101fa8d4f0e"
+        },
+        {
+          "path": "segments/tease-hold-w.mp4",
+          "size": 12579026,
+          "sha256": "ded8f106c8490adcf7b8fc64a191cb27a771c3b6c37fc8ca42b315d16331939a"
+        },
+        {
+          "path": "segments/tease-in-w.mp4",
+          "size": 3410817,
+          "sha256": "1a07537065353ec066c219dfa9298857d89d56b973364ccd63ada67629c9881d"
+        },
+        {
+          "path": "segments/tease-loop-w.mp4",
+          "size": 8637835,
+          "sha256": "ef89bda42e1fd5ad9034c585eef4db82194a3c82a147e14742a42c1e29f90c4d"
+        },
+        {
+          "path": "segments/tease-out-w.mp4",
+          "size": 3444657,
+          "sha256": "2a5e113bcf320732293a2f4657ba8f72187af761b99042ae9a48b999f0aa0b89"
+        },
+        {
+          "path": "segments/wake-w.mp4",
+          "size": 5660461,
+          "sha256": "cbafa785e6cc6db2a19143710b66e70f60c383dd39abfa1db72bd7be79f789f4"
+        },
+        {
+          "path": "segments/yawn-w.mp4",
+          "size": 20579792,
+          "sha256": "c237ab2d35571490f3f70a8f650f3278c7db4c061e9c64ef0874fd35119cc2a4"
+        }
+      ]
+    },
+    {
+      "id": "segments-dark-lite",
+      "name": "深色壁纸包 · 轻量",
+      "desc": "深色主题全部片段的轻量版（4 Mbps，约省一半空间）；画质略降、更省磁盘/带宽。",
+      "file": "dsh-fishbowl-segments-dark-lite-0.65.0.tar.gz",
+      "size": 138573891,
+      "sha256": "9ced3edbec8f35aa4118e41bea9a1a7bf3037bd77f28f806fa3bb7d20ea9dde9",
+      "files": [
+        {
+          "path": "segments/book-enter.mp4",
+          "size": 1933964,
+          "sha256": "13cf861c242aa41b316850b1575443b45a0e77d704df15e1a34e61aaf827a51c"
+        },
+        {
+          "path": "segments/book-exit.mp4",
+          "size": 2133480,
+          "sha256": "fabc1717fbf09dcf493250461c960285241c8f02ee44d4b4d71929d80ebae1db"
+        },
+        {
+          "path": "segments/book-loop.mp4",
+          "size": 2429181,
+          "sha256": "a926cad3614265c0a778803d6914524d3014fa4a565c63cc961d1ec61c14a963"
+        },
+        {
+          "path": "segments/bored-b.mp4",
+          "size": 3804859,
+          "sha256": "e6b66b47d86c4feeccacc22508765cc2152595ae853f973fe4c1a275a73984b8"
+        },
+        {
+          "path": "segments/empty.mp4",
+          "size": 536565,
+          "sha256": "d6dbd5a3393b75715a74033d5945660e41b99ffc18d9170ddab9d709a37bfb2a"
+        },
+        {
+          "path": "segments/game-enter.mp4",
+          "size": 1962258,
+          "sha256": "9e03a1287928e66c61e8f2804f18d8a2f9c55f646b84e9be4f5ddd5e2dc502e9"
+        },
+        {
+          "path": "segments/game-exit.mp4",
+          "size": 2051270,
+          "sha256": "dbdcae63917ef790b6a7d6ffcc41881e3935b61b7c8fb288a407b370dd92fa23"
+        },
+        {
+          "path": "segments/game-loop.mp4",
+          "size": 1904415,
+          "sha256": "7f92155ac7c00467a39f251f909a81b03e0daebe2195f9e0522ba748d7244b69"
+        },
+        {
+          "path": "segments/game-react.mp4",
+          "size": 2486632,
+          "sha256": "2fc553cb6216a814c9d2df0a80e69b61d18733e16063f929a80bf89bd0e58e2e"
+        },
+        {
+          "path": "segments/idle.mp4",
+          "size": 3790332,
+          "sha256": "f34e6819693f75eb87f18b8579bc0c69e926d1ace4248f6a7aaaa61e6d9ccb0d"
+        },
+        {
+          "path": "segments/leave-sad.mp4",
+          "size": 2033839,
+          "sha256": "5e9a8295adf283dffb36dd3ef73cc3bd638d557b8a234f24ccbd0a4788f1913c"
+        },
+        {
+          "path": "segments/leave.mp4",
+          "size": 1983313,
+          "sha256": "513411890fcb42b48b4b4f353fcf986cc4cf01302dc2a3d35f7bc9054ed8a8e2"
+        },
+        {
+          "path": "segments/note-gasp.mp4",
+          "size": 2896230,
+          "sha256": "0c5ee5a01e4cf52b90c70b84aaaa7a63ecf4c85b2993a0e47f88403e60206939"
+        },
+        {
+          "path": "segments/note-write-fish.mp4",
+          "size": 5996405,
+          "sha256": "cb21a37b825a017e14572a3f42b8485e823f620eea336e92bfc46cc0e3b93df2"
+        },
+        {
+          "path": "segments/note-write.mp4",
+          "size": 5994128,
+          "sha256": "8d63dc0bdd99d7a75c6f4a62abcb6ad8f6259a203acd2da0977515dcce10d800"
+        },
+        {
+          "path": "segments/peek-back.mp4",
+          "size": 2300221,
+          "sha256": "81c7d4b7359b60834633792553994783dfb12749f640c97ad359bd7272a39394"
+        },
+        {
+          "path": "segments/peek-hold.mp4",
+          "size": 3908160,
+          "sha256": "66f5040aa70a73b464484197b93f27bf346e2c5282b25d033c0cc37602ca1eef"
+        },
+        {
+          "path": "segments/peek-in.mp4",
+          "size": 1942056,
+          "sha256": "2044c75848dfe668645a39db452189531ec8c6529db4ebdd50b2cfca701e1abd"
+        },
+        {
+          "path": "segments/phone-enter.mp4",
+          "size": 3934821,
+          "sha256": "caa740a0e8af96e32527fe0a91ed3e5ecd7e5c2082428dd401cfe96cbf3d6d31"
+        },
+        {
+          "path": "segments/phone-exit.mp4",
+          "size": 2993677,
+          "sha256": "5504950c46288ea0c69df8bdd5084531a0cfff8d45b7f0f6dada1a82138b5964"
+        },
+        {
+          "path": "segments/phone-loop1.mp4",
+          "size": 4907407,
+          "sha256": "af2b07d1851a31105eecccdca06b6fabf9da2eec4e78162afd88ce7da339558f"
+        },
+        {
+          "path": "segments/phone-loop2-glow.mp4",
+          "size": 4935240,
+          "sha256": "0677a558c05348ebf08ae00ba9f9216893495a145e35d934fe7e404cc75a8e32"
+        },
+        {
+          "path": "segments/phone-react-giggle.mp4",
+          "size": 2501201,
+          "sha256": "4efa8395f871c19f537024e7f7dee3bdc3a5ea7abce220d73123957c8afcf00e"
+        },
+        {
+          "path": "segments/phone-react-huff-type.mp4",
+          "size": 2953683,
+          "sha256": "8db4fa9879c67b1586573b1bb584d9f693b5b1a7d3dc75e7c804aeef004ddbaf"
+        },
+        {
+          "path": "segments/phone-react-hungry.mp4",
+          "size": 2520006,
+          "sha256": "8641588a49e9a8e536add45d7b08892995024fb49f8622fd60f1a9edc5004246"
+        },
+        {
+          "path": "segments/phone-react-sad.mp4",
+          "size": 2473587,
+          "sha256": "0d46cb309c8a74dc62454478e3a04d4f8148e680603d04b8f1b30f9e5b3922fb"
+        },
+        {
+          "path": "segments/phone-react-smirk-type.mp4",
+          "size": 3053676,
+          "sha256": "a64565cb22fdfe170adc4940ec7eb0a3308e07e1c395ebdae8097cc079ad6849"
+        },
+        {
+          "path": "segments/phone-show-from-idle.mp4",
+          "size": 1982687,
+          "sha256": "42a235bcda3917aeeb16d9196d8106eae49d6845e8180d4b4dc108cf0913137f"
+        },
+        {
+          "path": "segments/phone-show-in.mp4",
+          "size": 2214032,
+          "sha256": "5c57f160e158c1963c721fe76097e45ed4dd80968c23edf515b9e213e8d77030"
+        },
+        {
+          "path": "segments/phone-show-loop.mp4",
+          "size": 3977095,
+          "sha256": "79bb604245c5ffbb09190c2bc56ebc3ede78dae3c9d61fb1e107b49be71d1e2a"
+        },
+        {
+          "path": "segments/phone-show-near-loop.mp4",
+          "size": 3948383,
+          "sha256": "c68fd6e1aa92d11686dbfec8f26f15f4e7233bad586cdaa12116791a98a20b5c"
+        },
+        {
+          "path": "segments/phone-show-near-putaway.mp4",
+          "size": 3069548,
+          "sha256": "b401d47bd9cd5f5e332e13a25bb5bce43d599d71214e6ec596806e49fc70b309"
+        },
+        {
+          "path": "segments/phone-show-near.mp4",
+          "size": 1973703,
+          "sha256": "893610ef827d33532de853fff5ab334d543b92a38edfe6d2c202dad1627fa3e2"
+        },
+        {
+          "path": "segments/phone-show-putaway.mp4",
+          "size": 3197968,
+          "sha256": "5c927877273d356821616233ad729cd01fe7ceb128c13799c9ea493d12254c36"
+        },
+        {
+          "path": "segments/pout.mp4",
+          "size": 1933636,
+          "sha256": "79c358a9a812016e2ab2b2d70719c47049966c61cf9ddc290a7166425019618d"
+        },
+        {
+          "path": "segments/pull.mp4",
+          "size": 1987153,
+          "sha256": "f2974c24c21d25be1559f0e6ceb1496bf9290e5c5341ebbd5700b90864f3a1cc"
+        },
+        {
+          "path": "segments/return-paper.mp4",
+          "size": 3687861,
+          "sha256": "20424b97f21f97ecff5b307f7dadc539d028a4ac1ae03a5abce21ed38d73ce5c"
+        },
+        {
+          "path": "segments/return.mp4",
+          "size": 2084003,
+          "sha256": "1e662a209c79c7b95c44a9ee3c8ccbfd15d6e145641686b160cfd0ae35213d8e"
+        },
+        {
+          "path": "segments/sleep.mp4",
+          "size": 3816802,
+          "sha256": "a4a11c2797d07cf4e85cb725cd1d6edabf9345b03f354e5675f3ea50fccead9d"
+        },
+        {
+          "path": "segments/snack.mp4",
+          "size": 7231673,
+          "sha256": "6d050efe8156e90912c73ed64af2c8e50606bb02ee6ed7c04106773711fb2444"
+        },
+        {
+          "path": "segments/tease-hold.mp4",
+          "size": 4017128,
+          "sha256": "b1712cdb9fde9f5d0d53a2870ba99f97bb6c9ef7a7cff4296b420a3279f2278c"
+        },
+        {
+          "path": "segments/tease-in.mp4",
+          "size": 1008519,
+          "sha256": "8616914975dae214ffddff70f6132ef1d54b9ab88be577f0a44413201b059f0f"
+        },
+        {
+          "path": "segments/tease-loop.mp4",
+          "size": 3199279,
+          "sha256": "e7115ebc9de1ad1bd8d73292ee46377caf8c2ec794df9d31ca74f2f282e29263"
+        },
+        {
+          "path": "segments/tease-out.mp4",
+          "size": 960256,
+          "sha256": "4c67619d977afe24dbf8504c0834ac47c5f4e4cb03090674628992e26b09266c"
+        },
+        {
+          "path": "segments/wake.mp4",
+          "size": 2035862,
+          "sha256": "60ced72d63004e33ad828b89c3008221b93ebd4bc995cf686af19f45936d4e86"
+        },
+        {
+          "path": "segments/yawn.mp4",
+          "size": 5995827,
+          "sha256": "e955edf01aadb179711a1d35f73a15f7e479c84580b3fbb18ccd89e0c7f3b87b"
+        }
+      ]
+    },
+    {
+      "id": "segments-light-lite",
+      "name": "浅色壁纸包 · 轻量",
+      "desc": "浅色主题全部 -w 片段的轻量版（4 Mbps，约省一半空间）；用浅色壁纸时下载。",
+      "file": "dsh-fishbowl-segments-light-lite-0.65.0.tar.gz",
+      "size": 138172637,
+      "sha256": "c6648c9f7867b2c4a8bf7648f8bcc4fda95be7478e7a4bf2e2094c1a3f1cdbf5",
+      "files": [
+        {
+          "path": "segments/book-enter-w.mp4",
+          "size": 1956860,
+          "sha256": "fe27f30bf6343c5815946315ccff2aba1a920e1d4ed603cec4f2926fb6a76c9f"
+        },
+        {
+          "path": "segments/book-exit-w.mp4",
+          "size": 2129349,
+          "sha256": "b6435d0f948484571ce7de3c17627b38d7a9a4fe42b31c287f7400dc753009d6"
+        },
+        {
+          "path": "segments/book-loop-w.mp4",
+          "size": 2485103,
+          "sha256": "f50503db4c1ddaaa97c6301c02cd223511f450a251c7c6c223202cda4b8eb044"
+        },
+        {
+          "path": "segments/bored-b-w.mp4",
+          "size": 3916701,
+          "sha256": "aa088d82bfe0240714182d30cf94f0d0f8133de5a5527e829b4a18e3db606fcd"
+        },
+        {
+          "path": "segments/empty-w.mp4",
+          "size": 21824,
+          "sha256": "9baababc7363816ef10910d3f7bb46825d05ccf1f8f82fe882f7fecdfdfc097f"
+        },
+        {
+          "path": "segments/game-enter-w.mp4",
+          "size": 1967367,
+          "sha256": "197d5083f4eb44fe33936da1926810573e2232b25a75234ef4aab7cd8880c130"
+        },
+        {
+          "path": "segments/game-exit-w.mp4",
+          "size": 2104203,
+          "sha256": "1e066bb6b82fd65b8a05d5c36a1beb8dd089b079e5ff53e628289a45846a2204"
+        },
+        {
+          "path": "segments/game-loop-w.mp4",
+          "size": 1942094,
+          "sha256": "6ca8262ca43d3872173d36e056b738c9f6ccbd12586f8267f5a35a9721bbf0c5"
+        },
+        {
+          "path": "segments/game-react-w.mp4",
+          "size": 2480367,
+          "sha256": "c5202bfb50453ba625ee8c9d7d8f73bd2b9cce32d850e4eb09615fd38e42ec7c"
+        },
+        {
+          "path": "segments/idle-w.mp4",
+          "size": 3888753,
+          "sha256": "49f754eea7c8cb0448de8142e85c003702efcc486a0cc2532bbcecb0f70addd7"
+        },
+        {
+          "path": "segments/leave-sad-w.mp4",
+          "size": 2048173,
+          "sha256": "6818b2fd4976609512c7fc577be0b791f2aab7a0f44a553d6a07622fd69ea674"
+        },
+        {
+          "path": "segments/leave-w.mp4",
+          "size": 1391276,
+          "sha256": "3893b239d2fef3135448a41160d12c3b8994d7028062d4b69deaca5344b2137b"
+        },
+        {
+          "path": "segments/note-gasp-w.mp4",
+          "size": 2938955,
+          "sha256": "14e7b98031dbfadb58912f4dd1a519228af6d6421f92b0674664773f22333193"
+        },
+        {
+          "path": "segments/note-write-fish-w.mp4",
+          "size": 5989584,
+          "sha256": "dde5e154b4e7294deddc5dfd3d67e67319bd8b11d69a3c6df7d4b8f768471d31"
+        },
+        {
+          "path": "segments/note-write-w.mp4",
+          "size": 6050746,
+          "sha256": "74667a2df8fde532198c0fa34a783b54dd4fd39a7f816745f585b47dbce80ccf"
+        },
+        {
+          "path": "segments/peek-back-w.mp4",
+          "size": 2339011,
+          "sha256": "9c54db9dc2ee203df0c18896d1390d6dbe1d5fac6526f4a3bd73c9d97d27573d"
+        },
+        {
+          "path": "segments/peek-hold-w.mp4",
+          "size": 3940219,
+          "sha256": "c5fded4b5f62772ce7a6651e2c59d26d5dfe38565e8aac3d83b15143c5b1afb0"
+        },
+        {
+          "path": "segments/peek-in-w.mp4",
+          "size": 1995961,
+          "sha256": "013b424a1144ead87f7e40b59c1c1c592f325ef78b2056b36429b5af196f822a"
+        },
+        {
+          "path": "segments/phone-enter-w.mp4",
+          "size": 3972534,
+          "sha256": "cac10a2be31feb3e89fcec3f0dcccf8102fcf180e83fc16e38d859830c450b9c"
+        },
+        {
+          "path": "segments/phone-exit-w.mp4",
+          "size": 2986614,
+          "sha256": "6166c04c2d026339c27d83f2e04def858f726e7ca42e91a871e0b3e712e4ccb5"
+        },
+        {
+          "path": "segments/phone-loop1-w.mp4",
+          "size": 4956582,
+          "sha256": "de44d3b686554a804922409bb2f455280c17657d9e55dce580e0321573a76b5c"
+        },
+        {
+          "path": "segments/phone-loop2-glow-w.mp4",
+          "size": 4996255,
+          "sha256": "19dc0a94392337734e3aae72bee9ea110d975b77ab31572430e328dcbd3f2442"
+        },
+        {
+          "path": "segments/phone-react-giggle-w.mp4",
+          "size": 2515118,
+          "sha256": "9fa78d2faa982d500fd54c8fb795c3b063b517fdc605399d8880296ff6ffa249"
+        },
+        {
+          "path": "segments/phone-react-huff-type-w.mp4",
+          "size": 2989157,
+          "sha256": "804b4fe2d0401c437223749cacd4545bb73a6b48165d81e9e80555c3731428f8"
+        },
+        {
+          "path": "segments/phone-react-hungry-w.mp4",
+          "size": 2516579,
+          "sha256": "491cbe974882614fdc3e81a5ca37b24429819060332d71c669a82ba8a5f26c3e"
+        },
+        {
+          "path": "segments/phone-react-sad-w.mp4",
+          "size": 2507679,
+          "sha256": "e5f74249c0cbe96d689caf434172d8d3cfc2bde55f122a59c63d10c6a908edd1"
+        },
+        {
+          "path": "segments/phone-react-smirk-type-w.mp4",
+          "size": 3062091,
+          "sha256": "00d601a08905fc3fa34a8eccb30607dcebacc243c10fc8daef57f6b0094fd3e0"
+        },
+        {
+          "path": "segments/phone-show-from-idle-w.mp4",
+          "size": 1992520,
+          "sha256": "4e91c9668f1eba37b3bd14163d69c0b04438dbc8b669bf62e09d0e64d64f7fa3"
+        },
+        {
+          "path": "segments/phone-show-in-w.mp4",
+          "size": 2246388,
+          "sha256": "279564d51a51d1f8ab65316963182ef50210f5c6ad6c6e459cedcf7f3ce83c00"
+        },
+        {
+          "path": "segments/phone-show-loop-w.mp4",
+          "size": 3972549,
+          "sha256": "cc7ef219cd4c7a6a5c36f65c3d59f9cd76f72319460c81fca8d431e965e3d06a"
+        },
+        {
+          "path": "segments/phone-show-near-loop-w.mp4",
+          "size": 3919959,
+          "sha256": "460396bf750cee1805c12d965dad0602082833df6f83cc098a1029a1eb1c72b7"
+        },
+        {
+          "path": "segments/phone-show-near-putaway-w.mp4",
+          "size": 3025154,
+          "sha256": "0030af33df528e663e1fd3b1478b9fa8863ea66c6f9f9ce1af28eec0d074da24"
+        },
+        {
+          "path": "segments/phone-show-near-w.mp4",
+          "size": 2006437,
+          "sha256": "57f28af86f90012db88c09c24cb668eaedbf96cf0de3f7f55de32e78c4b9b60b"
+        },
+        {
+          "path": "segments/phone-show-putaway-w.mp4",
+          "size": 3208102,
+          "sha256": "d6a2267ebfee4bfe4f6a24a9778fd223786d7a2bec969438c57cc922d7e93897"
+        },
+        {
+          "path": "segments/pout-w.mp4",
+          "size": 1994004,
+          "sha256": "7f84dfdfb5bb3d91d056db3bccec4543f5d90192cb76442662737e16441f3429"
+        },
+        {
+          "path": "segments/pull-w.mp4",
+          "size": 1878418,
+          "sha256": "e24796a19f66a9a716f6c95f52b013c868ff02dc0d19d1fbcc6ef764e20511c3"
+        },
+        {
+          "path": "segments/return-paper-w.mp4",
+          "size": 3799949,
+          "sha256": "112c5965ecb0c46be39a8a547111253a650b906b1004b08c30375bdcde4ea871"
+        },
+        {
+          "path": "segments/return-w.mp4",
+          "size": 1718651,
+          "sha256": "e54bfc608914e3374e4529850cd46d20112f115ab7630bff20626e84430899e1"
+        },
+        {
+          "path": "segments/sleep-w.mp4",
+          "size": 3855984,
+          "sha256": "d5e4244647175cc7787e10beda756839b0eb6f9eb78aeba39e26af3688b42383"
+        },
+        {
+          "path": "segments/snack-w.mp4",
+          "size": 7316357,
+          "sha256": "de8f9151d17977be39dc3a890a807837278aa00f560a886c852dc894e42a38d9"
+        },
+        {
+          "path": "segments/tease-hold-w.mp4",
+          "size": 3992417,
+          "sha256": "63ee3999dd847431da2ce247f418c348280791652575f4a2e2ae170aaea01742"
+        },
+        {
+          "path": "segments/tease-in-w.mp4",
+          "size": 1013823,
+          "sha256": "424b56823ff502b8f5914d4c9cc02a808a62607cea662254ad21017c1467ecf7"
+        },
+        {
+          "path": "segments/tease-loop-w.mp4",
+          "size": 3224682,
+          "sha256": "9e4b23d13706e7b394c97b98622925882d75dafc5f2ec08b5d8dfd66605d4450"
+        },
+        {
+          "path": "segments/tease-out-w.mp4",
+          "size": 1007355,
+          "sha256": "24738df7f0c7a249496c0b9df0c3f3b77e5437adcdac5133e328539fa42e74f9"
+        },
+        {
+          "path": "segments/wake-w.mp4",
+          "size": 2018748,
+          "sha256": "bca864a48b4d6a641eb518af5c0486ad1373c3356ccdfd6fcf20d3b6d079c98e"
+        },
+        {
+          "path": "segments/yawn-w.mp4",
+          "size": 6024806,
+          "sha256": "e6dad71ec0d0d7e94a4915ca81b71c5204fccbac425f96559507605cea0b77f5"
+        }
+      ]
+    },
+    {
+      "id": "splash",
+      "name": "开屏动画包",
+      "desc": "启动时的开屏动画视频（V1–V5、枕头深夜版、小绿龙串台）和静帧图。",
+      "file": "dsh-fishbowl-splash-0.65.0.tar.gz",
+      "size": 31202973,
+      "sha256": "88f9646cccc4ba26ef99cbbba9cba28751eb7eba296d7ae0ab98a9a0cd16afa9",
+      "files": [
+        {
+          "path": "splash/crosstalk-qunzhu.mp4",
+          "size": 5729519,
+          "sha256": "a0b92fe18916e9b36a6d0a60e85ec7158cc7f177fd29394057725976682b6875"
+        },
+        {
+          "path": "splash/knock-v4.mp4",
+          "size": 4597465,
+          "sha256": "a791965953a8209217eb785d8893d7ae118a0e6bf6b8011b2c533759fd614382"
+        },
+        {
+          "path": "splash/knock.mp4",
+          "size": 5448799,
+          "sha256": "016748319aa390e5e759bbc90fe3156ba49b4e29a181462b1b8f12d67259ca69"
+        },
+        {
+          "path": "splash/pillow.jpg",
+          "size": 157333,
+          "sha256": "eafe6ddec87ca127762c56ea51a4f680f817d6a04b90181d4124687056c92042"
+        },
+        {
+          "path": "splash/pillow.mp4",
+          "size": 3960849,
+          "sha256": "8ef4d8a0d76974a9c5ff090edf2c8eb088ddcb42682e512f984aecddd8594ffb"
+        },
+        {
+          "path": "splash/sleep-still.webp",
+          "size": 103918,
+          "sha256": "9f4b071151ec196f12ff6983922524f33169b0eee56aee4485481cdad0707028"
+        },
+        {
+          "path": "splash/splash.mp4",
+          "size": 7696486,
+          "sha256": "29a0b03a039aa845d8ce6eeace40c9c21848577df6e755ac302ea84ef881c3a8"
+        },
+        {
+          "path": "splash/v2-a.mp4",
+          "size": 632662,
+          "sha256": "780c545e26156faa73354ad0c251b3359fd9e0d6744cdbd68809a8955644f580"
+        },
+        {
+          "path": "splash/v2-b.webm",
+          "size": 2904313,
+          "sha256": "ffd9f9d227d4c561d5b99f26a43b28469aea8d306dbd18e1f92eb247fa69ebc6"
+        }
+      ]
+    },
+    {
+      "id": "splash-lite",
+      "name": "开屏动画包 · 轻量",
+      "desc": "开屏动画视频的轻量版（4 Mbps）。",
+      "file": "dsh-fishbowl-splash-lite-0.65.0.tar.gz",
+      "size": 19510998,
+      "sha256": "1d8b840d68c5035c14ef6b3b7def22b27c03884076879ed54774aabb9b0674f5",
+      "files": [
+        {
+          "path": "splash/crosstalk-qunzhu.mp4",
+          "size": 4532807,
+          "sha256": "0ec39df7c1d7142ad03f0b0bf8d033f414b2c947c63421651526adcc8a8a6dac"
+        },
+        {
+          "path": "splash/knock-v4.mp4",
+          "size": 1962826,
+          "sha256": "33f53657053b05c2b5c57e1e3f4f1bc8d2caefa3c8faa73a5b26d9d470b612b5"
+        },
+        {
+          "path": "splash/knock.mp4",
+          "size": 1939147,
+          "sha256": "ef5aa32d699ef176b62f6565e3f40e02b5f197cc5e0729cd3989ddf5c2ff9084"
+        },
+        {
+          "path": "splash/pillow.jpg",
+          "size": 157333,
+          "sha256": "eafe6ddec87ca127762c56ea51a4f680f817d6a04b90181d4124687056c92042"
+        },
+        {
+          "path": "splash/pillow.mp4",
+          "size": 3105361,
+          "sha256": "dbdc11322460796a9ddf9250097b41592033a03606404fb9d5b227e9379a206e"
+        },
+        {
+          "path": "splash/sleep-still.webp",
+          "size": 103918,
+          "sha256": "9f4b071151ec196f12ff6983922524f33169b0eee56aee4485481cdad0707028"
+        },
+        {
+          "path": "splash/splash.mp4",
+          "size": 4200177,
+          "sha256": "3b8ba32b1b61a7a342df0dd5d163c76c47838a10270bdad652fb499e4d89267b"
+        },
+        {
+          "path": "splash/v2-a.mp4",
+          "size": 632662,
+          "sha256": "780c545e26156faa73354ad0c251b3359fd9e0d6744cdbd68809a8955644f580"
+        },
+        {
+          "path": "splash/v2-b.webm",
+          "size": 2904313,
+          "sha256": "ffd9f9d227d4c561d5b99f26a43b28469aea8d306dbd18e1f92eb247fa69ebc6"
+        }
+      ]
+    },
+    {
+      "id": "fonts",
+      "name": "字体包",
+      "desc": "小赖手写体（灵感/开屏）和 Noto Sans SC / Inter（手机界面）；不装则回退到系统字体。",
+      "file": "dsh-fishbowl-fonts-0.65.0.tar.gz",
+      "size": 27169012,
+      "sha256": "9dd1ea7c6da5106c82eb08516bf302a6505dd75b64a1a0b0bf09961ffde0d152",
+      "files": [
+        {
+          "path": "fonts/Inter-SemiBold.ttf",
+          "size": 316220,
+          "sha256": "b0b540e69bf6717016e33874670e09acf4bffc2ca3f4c1cf174a4ff696308c65"
+        },
+        {
+          "path": "fonts/NotoSansSC-VF.ttf",
+          "size": 17773244,
+          "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+        },
+        {
+          "path": "fonts/OFL-Inter.txt",
+          "size": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        {
+          "path": "fonts/OFL-NotoSansSC.txt",
+          "size": 4301,
+          "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+        },
+        {
+          "path": "fonts/OFL-Xiaolai.txt",
+          "size": 4432,
+          "sha256": "0df7e09be4c2c850a48bd8beb9cd64b343aad49cd5d3f6cfb2ad2e3d28a56ca4"
+        },
+        {
+          "path": "fonts/Xiaolai-Regular.ttf",
+          "size": 22220806,
+          "sha256": "e2f68daf0e72777a8cf58bc83de1b98634b251e537ddbfca24b0ae50d1802da2"
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "name": "内置图库包",
+      "desc": "内置的两张大肥鱼壁纸（深色 / 浅色）。下载后会自动出现在图库里，不装也可以导入自己的视频。",
+      "file": "dsh-fishbowl-gallery-0.65.0.tar.gz",
+      "size": 36921738,
+      "sha256": "2bb6b996e28836e3b771b5726e3cff8554e004dd9df831e62484b7054d2e4e3e",
+      "files": [
+        {
+          "path": "media/95f0b72b2f684d3a849551f014534b94.mp4",
+          "size": 19430579,
+          "sha256": "94bbe5b5fa644901be69e2655753291ad4312f3fb53161235e26dfc301ff4b7e"
+        },
+        {
+          "path": "media/bb380d3c4f2349909a4c354eccf79258.mp4",
+          "size": 17503125,
+          "sha256": "d843ab25a6ba0e33a52c606e3623d435ebf49dfa95976a8983ff40af5136622e"
+        }
+      ]
+    },
+    {
+      "id": "gallery-lite",
+      "name": "内置图库包 · 轻量",
+      "desc": "内置两张壁纸的轻量版（4 Mbps，约省一半空间）。",
+      "file": "dsh-fishbowl-gallery-lite-0.65.0.tar.gz",
+      "size": 14167540,
+      "sha256": "077e3893c32d45a3c978de28d9adfcec7561b0824cf1491554cd2119d303cda2",
+      "files": [
+        {
+          "path": "media/95f0b72b2f684d3a849551f014534b94.mp4",
+          "size": 7271543,
+          "sha256": "5beb71ed22eab0e4e8dcf8a18975596bfc356a5cf35e845aa880bda7618c85a4"
+        },
+        {
+          "path": "media/bb380d3c4f2349909a4c354eccf79258.mp4",
+          "size": 6913283,
+          "sha256": "e577f72af9f1db42a9dcb966e8a7662134fc4962d449d4702551df4f5cdf68b6"
+        }
+      ]
+    }
+  ]
+}
