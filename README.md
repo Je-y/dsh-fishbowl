@@ -3,6 +3,7 @@
 > 她在屏幕里。
 
 **在线预览**：[je-y.github.io/dsh-fishbowl](https://je-y.github.io/dsh-fishbowl/)
+插件实际内容比预览丰富很多~
 
 鱼缸是一个 DeepSeek Harness 插件：壁纸、开屏（V1–V5 + 群主插播）、手机专场、扔纸、图鉴、待办与灵感、设置页和时间光线，都在一个插件里。她在你的 DSH 壁纸里待着，你忙的时候自己玩，闲下来会凑过来看看你。
 
@@ -45,6 +46,7 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 ## 作者
 
 作者：Je-y · [GitHub](https://github.com/Je-y) · [B 站主页](https://space.bilibili.com/128788698)
+插件从最早的一张DSH动态壁纸，到这版互动系统，前后花了小一个月慢慢打磨出来的，做了N版调整，很多细节和灵感都是过程中不断完善的，喜欢的友友门点个小星星（*＾-＾*）~
 
 ## Contributors
 
