@@ -52,12 +52,6 @@ button{cursor:pointer}
 section{padding:64px 0 0}
 h2{font:400 clamp(30px,4vw,40px)/1.25 var(--hand);text-wrap:balance}
 .note{color:var(--soft);max-width:44em;margin-top:6px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
-.shot{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--press);color:inherit;text-decoration:none}
-.shot:hover{background:var(--paper);color:var(--pen)}
-.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--press)}
-.shot span{padding:10px 14px 12px;font-size:14px;line-height:1.5;color:var(--ink)}
-.shot em{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:2px}
 
 .dial{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:26px}
 .dial label{display:block}
@@ -131,7 +125,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bor
 code{font-size:.92em;overflow-wrap:anywhere}a{color:var(--mark)}
 
 @media (max-width:820px){.dial,.res{grid-template-columns:1fr}.show{grid-template-columns:repeat(4,1fr)}.fish{grid-template-columns:repeat(3,1fr);row-gap:26px;border-top:0}.lv{grid-template-columns:1fr}.lv img{width:56px;height:56px}.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.wrap{padding:0 16px}.gallery{grid-template-columns:1fr}.tank{height:660px}.tank .in{padding-top:28px}.tank video{object-position:70% 28%}.acts .stop{margin-left:0}.hour{grid-template-columns:1fr 1fr}.fish{grid-template-columns:1fr 1fr}.show img{width:62px;height:62px}.floor dl{grid-template-columns:1fr;gap:2px}.floor dd{margin-bottom:14px}section{padding-top:48px}.packs{grid-template-columns:1fr 1fr}.packhead{align-items:flex-start;flex-direction:column}}
+@media (max-width:520px){.wrap{padding:0 16px}.tank{height:660px}.tank .in{padding-top:28px}.tank video{object-position:70% 28%}.acts .stop{margin-left:0}.hour{grid-template-columns:1fr 1fr}.fish{grid-template-columns:1fr 1fr}.show img{width:62px;height:62px}.floor dl{grid-template-columns:1fr;gap:2px}.floor dd{margin-bottom:14px}section{padding-top:48px}.packs{grid-template-columns:1fr 1fr}.packhead{align-items:flex-start;flex-direction:column}}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -155,23 +149,6 @@ code{font-size:.92em;overflow-wrap:anywhere}a{color:var(--mark)}
 </header>
 
 <main class="wrap">
-  <section aria-labelledby="h-gallery">
-    <h2 id="h-gallery">她住进 DSH 的样子</h2>
-    <p class="note">先看几张实机图；点开能看原图，下面还有能动的小剧场。</p>
-    <div class="gallery">
-      <a class="shot" href="gallery/01-cover.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/01-cover.jpg" alt="鱼缸封面：她住在你的 DSH 壁纸里" width="1600" height="1000" loading="lazy"><span>封面<em>她在屏幕里</em></span></a>
-      <a class="shot" href="gallery/02-sent.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/02-sent.jpg" alt="你发出消息，她转身去忙" width="1600" height="1000" loading="lazy"><span>你发出消息，她转身去忙<em>发送消息后</em></span></a>
-      <a class="shot" href="gallery/03-away.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/03-away.jpg" alt="你走开的时候，她在偷吃、玩手机、等到睡着" width="1600" height="1000" loading="lazy"><span>你走开，她过自己的日子<em>偷吃 · 玩手机 · 等到睡着</em></span></a>
-      <a class="shot" href="gallery/04-welcome.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/04-welcome.jpg" alt="你回来时，她在等你" width="1600" height="1000" loading="lazy"><span>回来的时候，她在等你<em>敲玻璃 · 偷吃被抓 · 睡醒了</em></span></a>
-      <a class="shot" href="gallery/05-eat.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/05-eat.jpg" alt="偷吃" width="1600" height="1000" loading="lazy"><span>偷吃<em>你走开的时候</em></span></a>
-      <a class="shot" href="gallery/06-receipts.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/06-receipts.jpg" alt="贴在玻璃上的待办小票" width="1600" height="1000" loading="lazy"><span>活干到哪了，看小票<em>待办与任务状态</em></span></a>
-      <a class="shot" href="gallery/07-splash-light.jpg" target="_blank" rel="noopener noreferrer"><img src="gallery/07-splash-light.jpg" alt="浅色开屏" width="2222" height="1410" loading="lazy"><span>开屏 · 浅色<em>打开 DSH 的时候</em></span></a>
-      <a class="shot" href="gallery/08-desktop.png" target="_blank" rel="noopener noreferrer"><img src="gallery/08-desktop.png" alt="深夜的实机界面，待办小票和手机都能看到" width="2241" height="1431" loading="lazy"><span>实机 · 夜深了<em>待办小票 + 手机 + 壁纸</em></span></a>
-      <a class="shot" href="gallery/09-chat.gif" target="_blank" rel="noopener noreferrer"><img src="gallery/09-chat.gif" alt="你打字的时候，她凑过来看" width="640" height="360" loading="lazy"><span>打字的时候，她凑过来看<em>动图 · 点开看</em></span></a>
-      <a class="shot" href="gallery/10-away-wait.gif" target="_blank" rel="noopener noreferrer"><img src="gallery/10-away-wait.gif" alt="你走开与回来时，她在做自己的事和等你" width="640" height="360" loading="lazy"><span>走开与等你<em>动图 · 点开看</em></span></a>
-    </div>
-  </section>
-
   <section aria-labelledby="h-away">
     <h2 id="h-away">你走开一会儿试试</h2>
     <p class="note">拖动两根拉杆，上面的鱼缸、页面的光线和下面的结果都会跟着变。</p>
