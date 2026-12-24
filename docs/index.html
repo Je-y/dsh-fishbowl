@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-period="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="鱼缸是 DeepSeek Harness 的插件：壁纸、开屏、手机专场、图鉴、待办与灵感。核心包很小，素材包按需装。">
+<meta property="og:title" content="鱼缸 · 她住在你的 DSH 壁纸里">
+<meta property="og:description" content="把一个会看你打字、会偷懒、会演小剧场的她，放进 DSH 壁纸里。">
+<title>鱼缸 · 她住在你的 DSH 壁纸里</title>
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Hand;src:url(font/hand.ttf) format("truetype");font-display:swap}
+:root{--ground:#e4ecf1;--ink:#202a44;--soft:#4f5b76;--line:rgba(32,42,68,.18);--press:rgba(32,42,68,.08);--paper:#fffdf8;--pen:#2a3352;--stamp:#b8383e;--mark:#31488f;
+  --hand:Hand,"Xiaolai SC","PingFang SC","Microsoft YaHei",sans-serif;--body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color-scheme:light}
+[data-period=dawn]{--ground:#dce4f3}
+[data-period=dusk]{--ground:#f1ddcd;--ink:#3a2630;--soft:#6b5058;--line:rgba(58,38,48,.2);--press:rgba(58,38,48,.08);--mark:#8c3b2e}
+[data-period=night]{--ground:#1b2549;--ink:#e9edfb;--soft:#b0badb;--line:rgba(233,237,251,.2);--press:rgba(233,237,251,.1);--stamp:#ff9a9d;--mark:#aebfff;color-scheme:dark}
+[data-period=late]{--ground:#0d1228;--ink:#e6e9f6;--soft:#a3acca;--line:rgba(230,233,246,.18);--press:rgba(230,233,246,.09);--stamp:#ff9a9d;--mark:#ffd08c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.7 var(--body);transition:background .6s,color .6s}
+p,h1,h2,h3,dl,dd,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:is(button,input,a):focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.tank{position:relative;height:min(68vh,640px);min-height:440px;overflow:hidden;background:#05060a;color:#fff;isolation:isolate}
+.tank video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 28%;opacity:0;transition:opacity .35s}
+.tank video.on{opacity:1}
+.tone,.veil{position:absolute;inset:0;pointer-events:none;z-index:1}
+.tone{transition:background .6s}
+.veil{background:linear-gradient(90deg,rgba(5,8,24,.72),rgba(5,8,24,.2) 52%,transparent 70%),linear-gradient(0deg,rgba(5,8,24,.7),transparent 38%)}
+.guest{position:absolute;z-index:2;right:22%;bottom:-2px;width:min(260px,44vw);opacity:0;transition:opacity .4s;pointer-events:none}
+.guest.on{opacity:1}
+.tank .in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;padding-top:48px;padding-bottom:22px}
+.tank h1{font:400 clamp(52px,8vw,92px)/1.1 var(--hand);letter-spacing:.02em}
+.tank .lead{max-width:23em;margin-top:14px;font-size:17px;text-wrap:pretty}
+.ver{font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.72);margin-bottom:6px}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(10,16,40,.55);color:#fff;text-decoration:none;font-size:15px}
+.hero-links a:hover{background:rgba(60,76,140,.7)}
+.hero-links a.primary{background:#fff;color:#17203c;border-color:#fff;font-weight:600}
+.hero-links a.primary:hover{background:#e4ecff}
+.hero-links a:focus-visible{outline-color:#fff}
+.say{margin-top:auto;font:400 26px/1.35 var(--hand);min-height:1.35em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{min-height:42px;padding:8px 16px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(10,16,40,.55);color:#fff;font-size:15px}
+.acts button:hover{background:rgba(60,76,140,.7)}
+.acts .stop{margin-left:auto}
+.tank :focus-visible{outline-color:#fff}
+
+section{padding:64px 0 0}
+h2{font:400 clamp(30px,4vw,40px)/1.25 var(--hand);text-wrap:balance}
+.note{color:var(--soft);max-width:44em;margin-top:6px}
+
+.dial{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:26px}
+.dial label{display:block}
+.dial .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dial output{font:400 28px/1.2 var(--hand);font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:4px 0 0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;border:3px solid var(--ground);background:var(--mark)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid var(--ground);background:var(--mark)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:22px}
+.res>div{display:flex;gap:18px;align-items:center;min-height:128px;padding-top:18px;border-top:1px solid var(--line)}
+.res img{width:96px;height:96px;object-fit:contain;flex:none}
+.res h3{font-size:14px;font-weight:500;color:var(--soft)}
+.res strong{display:block;font:400 23px/1.35 var(--hand)}
+.res p{font-size:15px;color:var(--soft)}
+.go{min-height:40px;margin-top:8px;padding:7px 15px;border:1px solid var(--line);border-radius:10px;background:none;font-size:15px}
+.go:hover{background:var(--press)}
+
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.lv button{display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left;border:1px solid var(--line);border-radius:14px;background:none}
+.lv button:hover{background:var(--press)}
+.lv button[aria-checked=true]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+.packbox{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--press)}
+.packhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.packhead b{font:400 25px/1.25 var(--hand)}.packhead small{margin-left:8px;color:var(--soft);font-size:14px}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--ground)}
+.seg button{min-height:34px;padding:4px 14px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:13px}
+.seg button[aria-pressed=true]{background:var(--mark);color:var(--ground);font-weight:600}
+.packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.pack{position:relative;display:flex;flex-direction:column;gap:4px;min-height:104px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--ground);color:inherit;text-align:left}
+.pack:hover{background:var(--paper);color:var(--pen)}
+.pack b{font-size:15px}.pack>span{font-size:13px;line-height:1.45;color:var(--soft)}
+.pack[aria-pressed=true]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+.pack .done{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;color:var(--mark);font-weight:600}
+.pack-note{margin-top:14px;color:var(--soft);font-size:13px;line-height:1.6}
+.lv img{width:72px;height:72px;object-fit:contain}
+.lv b{display:block;font:400 26px/1.2 var(--hand)}
+.lv span span{display:block;font-size:14px;line-height:1.5;color:var(--soft)}
+.hour{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;min-height:104px}
+.slot{display:grid;place-items:center;min-height:104px;border:1px dashed var(--line);border-radius:4px;color:var(--soft);font-size:14px;text-align:center}
+.slot.on{border:0;background:var(--paper);color:var(--pen);font:400 22px/1.3 var(--hand);box-shadow:0 6px 18px rgba(10,16,40,.18)}
+.slot.on:nth-child(odd){transform:rotate(-1.6deg)}.slot.on:nth-child(even){transform:rotate(1.2deg)}
+
+.job{margin-top:26px;max-width:720px}
+.box{position:relative;margin-top:96px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--press);color:var(--soft);min-height:88px}
+.slip{position:absolute;left:28px;bottom:calc(100% - 12px);width:210px;padding:12px 16px 14px;border:0;background:var(--paper);color:var(--pen);text-align:left;transform:rotate(-2deg);box-shadow:0 6px 18px rgba(10,16,40,.22);animation:drop .3s ease-out}
+.slip b{display:block;font:400 24px/1.3 var(--hand)}.slip span{font-size:14px}
+.slip.error b{color:#b8383e}
+@keyframes drop{from{transform:translateY(-14px) rotate(1deg);opacity:0}}
+.job .acts{margin-top:16px}.job .acts button{border-color:var(--line);background:none;color:var(--ink)}.job .acts button:hover{background:var(--press)}
+
+.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:18px;min-height:44px}
+.line q{quotes:none;font:400 30px/1.4 var(--hand)}.line span{color:var(--soft);font-size:15px}
+.show{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+.show button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:0;border-radius:12px;background:none;font-size:14px;line-height:1.4}
+.show button:hover{background:var(--press)}.show button[aria-pressed=true]{background:var(--press);box-shadow:inset 0 0 0 1px var(--mark)}
+.show img{width:78px;height:78px;object-fit:contain}
+.show button:disabled{color:var(--soft);cursor:default;background:none}.show button:disabled img{filter:grayscale(1);opacity:.45}
+
+.fish{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-top:26px;border-top:2px solid var(--line)}
+.fish li{position:relative;padding:18px 10px 0 0;font-size:14px;color:var(--soft)}
+.fish li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ground);border:2px solid var(--soft)}
+.fish b{display:block;font:400 21px/1.35 var(--hand);color:var(--ink)}
+.fish .next::before{background:var(--stamp);border-color:var(--stamp)}.fish .next em{font-style:normal;color:var(--stamp)}
+
+.floor{margin-top:72px;padding:44px 0 56px;border-top:1px solid var(--line)}
+.floor dl{display:grid;grid-template-columns:7.5em 1fr;gap:14px 24px;max-width:860px}
+.floor dt{font:400 21px/1.5 var(--hand)}.floor dd{font-size:15px;line-height:1.75}
+.floor img.heart{width:30px;height:24px;object-fit:contain;vertical-align:middle;margin-left:4px}
+code{font-size:.92em;overflow-wrap:anywhere}a{color:var(--mark)}
+
+@media (max-width:820px){.dial,.res{grid-template-columns:1fr}.show{grid-template-columns:repeat(4,1fr)}.fish{grid-template-columns:repeat(3,1fr);row-gap:26px;border-top:0}.lv{grid-template-columns:1fr}.lv img{width:56px;height:56px}.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.wrap{padding:0 16px}.tank{height:660px}.tank .in{padding-top:28px}.tank video{object-position:70% 28%}.acts .stop{margin-left:0}.hour{grid-template-columns:1fr 1fr}.fish{grid-template-columns:1fr 1fr}.show img{width:62px;height:62px}.floor dl{grid-template-columns:1fr;gap:2px}.floor dd{margin-bottom:14px}section{padding-top:48px}.packs{grid-template-columns:1fr 1fr}.packhead{align-items:flex-start;flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="tank" aria-label="鱼缸">
+  <video muted playsinline preload="auto" aria-hidden="true"></video><video muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="tone"></div><div class="veil"></div>
+  <img class="guest" src="img/cat_01.webp" alt="">
+  <div class="wrap in">
+    <p class="ver">DeepSeek Harness 插件 · v0.65.0</p>
+    <h1>鱼缸</h1>
+    <p class="lead">她住在屏幕里面。你打字，她看着；你走开，她玩手机、打瞌睡、钓鱼；你回来，她演一段动画迎你。</p>
+    <div class="hero-links">
+      <a class="primary" href="https://github.com/Je-y/dsh-fishbowl/releases/tag/v0.65.0" target="_blank" rel="noopener noreferrer">下载 v0.65.0</a>
+      <a href="https://github.com/Je-y/dsh-fishbowl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#h-packs">先看看素材包</a>
+    </div>
+    <p class="say" id="say" role="status"></p>
+    <div class="acts" id="acts"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-away">
+    <h2 id="h-away">你走开一会儿试试</h2>
+    <p class="note">拖动两根拉杆，上面的鱼缸、页面的光线和下面的结果都会跟着变。</p>
+    <div class="dial">
+      <label><span class="top"><span>你离开了</span><output id="oAway"></output></span><input type="range" id="away" min="0" max="11" step="1" value="0"></label>
+      <label><span class="top"><span>现在是</span><output id="oClock"></output></span><input type="range" id="clock" min="0" max="95" step="1"></label>
+    </div>
+    <div class="res">
+      <div><img id="nImg" alt=""><div><h3>这会儿她在</h3><strong id="nT"></strong><p id="nP"></p></div></div>
+      <div><img id="sImg" alt=""><div><h3>你重新打开 DSH，会看到</h3><strong id="sT"></strong><p id="sP"></p><span id="sB"></span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-lv">
+    <h2 id="h-lv">要她多热闹</h2>
+    <p class="note">她会主动凑过来的只有这四件事，同一件一小时最多一次。选一档，看看一小时里她最多来几次。</p>
+    <div class="lv" id="lv" role="radiogroup" aria-label="热闹程度"></div>
+    <div class="hour" id="hour" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="h-packs">
+    <h2 id="h-packs">先装个小身子，再按需添东西</h2>
+    <p class="note">核心包只有 24 MB：代码、设置页和小素材都在这儿。壁纸片段、开屏、字体、图库放进「设置 → 鱼缸 → 素材包」按需下载；想省空间可以选 4 Mbps 轻量版。</p>
+    <div class="packbox">
+      <div class="packhead">
+        <div><b>素材包</b><small id="packSummary"></small></div>
+        <div class="seg" id="tier" role="group" aria-label="素材包版本">
+          <button type="button" data-tier="full" aria-pressed="true">完整素材</button>
+          <button type="button" data-tier="lite" aria-pressed="false">轻量 4 Mbps</button>
+        </div>
+      </div>
+      <div class="packs" id="packs" aria-live="polite"></div>
+      <p class="pack-note">点一下包名就当装好啦（这里是预览，真安装走设置里的「一键装好」）。下载的文件在 <code>~/.dsh/wallpaper/</code>，卸载插件也不会删你的视频、待办和图鉴。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-job">
+    <h2 id="h-job">活干到哪了，看小票</h2>
+    <p class="note">等你批准、出错、收工时，输入框上会贴一张纸。点一下就收起。</p>
+    <div class="job"><div class="box" id="box">给她派个活……</div><div class="acts" id="job"></div></div>
+  </section>
+
+  <section aria-labelledby="h-show">
+    <h2 id="h-show">小剧场</h2>
+    <p class="note">装好以后，在设置的「小剧场」里都能点来看。</p>
+    <div class="line" id="line" role="status"></div>
+    <div class="show" id="show"></div>
+  </section>
+
+  <section aria-labelledby="h-dex">
+    <h2 id="h-dex">有些鱼，只在那几天来</h2>
+    <p class="note">图鉴里有 6 条限时鱼和 30 项成就。鱼、成就和她等过你的时间，可以导出成一张分享卡。</p>
+    <ul class="fish" id="fish"></ul>
+  </section>
+
+  <footer class="floor">
+    <dl>
+      <dt>在哪里调</dt><dd>设置 → 鱼缸。八个标签：她、外观、互动、小剧场、素材包、待办与灵感、图鉴、更多。</dd>
+      <dt>支持范围</dt><dd>Windows 10/11，DSH 桌面版 0.2.x / 0.3.x（当前对应 0.3.0-rc.5）。macOS、Linux 和移动端暂不承诺。</dd>
+      <dt>安装包</dt><dd><a href="https://github.com/Je-y/dsh-fishbowl/releases/tag/v0.65.0" target="_blank" rel="noopener noreferrer">GitHub Release · v0.65.0</a>（核心包约 24 MB，素材包在设置里按需下载）</dd>
+      <dt>性能目标</dt><dd>和关掉壁纸的 DSH 相比，GPU 最忙的引擎多占不超过 5%，CPU 多占不超过 0.2 个逻辑核，显存多占不超过 50 MB。这是优化目标，实际占用因电脑而异。</dd>
+      <dt>你的数据</dt><dd>都在这台电脑的 <code>~/.dsh/wallpaper/</code>，可用 <code>DSH_WALLPAPER_DIR</code> 改位置。卸载不会删掉它。</dd>
+      <dt>作者</dt><dd>Je-y · <a href="https://github.com/Je-y/dsh-fishbowl" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://space.bilibili.com/128788698" target="_blank" rel="noopener noreferrer">B 站主页</a> <img class="heart" src="img/g_gpt3_happy.webp" alt="小绿龙比心"></dd>
+      <dt>许可</dt><dd>代码 MIT。小胖鱼形象 CC BY-NC-SA 4.0，基于「溟月」（上善无形）与女仆鲸鱼娘（ZipZipPipe）；需署名、不得商用、衍生同协议。壁纸与开屏素材为本项目自产；二创与素材来源见 <a href="https://github.com/Je-y/dsh-fishbowl/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>。手写字体为小赖字体，SIL OFL 1.1。</dd>
+    </dl>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 鱼缸：两个 video 交替，最后一段循环 */
+const V=[...document.querySelectorAll('.tank video')];let front=0,token=0,paused=still,scene='';
+function play(id,list,say,guest){
+  if(id===scene&&id!=='splash')return;scene=id;const my=++token;let i=0;
+  $('#say').textContent=say;$('.guest').classList.toggle('on',!!guest);
+  const step=()=>{
+    if(my!==token)return;const last=i===list.length-1,b=V[1-front],a=V[front];
+    b.onended=b.onloadeddata=null;b.src='clips/'+list[i++]+'.mp4';b.loop=last;
+    b.onloadeddata=()=>{if(my!==token)return;b.classList.add('on');a.classList.remove('on');a.onended=null;a.pause();front=1-front;if(!paused)b.play().catch(()=>{})};
+    b.onended=()=>{if(!last)step()};
+  };
+  if(paused)i=list.length-1;step();
+}
+const SC=[
+  ['你在打字',['peek-in','peek-hold'],'在写什么，给本鱼看看'],
+  ['发出消息',['leave','empty'],'她去忙了，鱼缸先空着'],
+  ['回复写完',['return','idle'],'她回来了'],
+];
+SC.forEach(([n,l,s],i)=>$('#acts').append(el('button',{type:'button',textContent:n,onclick:()=>{scene='';play('sc'+i,l,s)}})));
+const stop=el('button',{type:'button',className:'stop',onclick(){paused=!paused;label();const v=V[front];paused?v.pause():v.play().catch(()=>{})}});
+const label=()=>stop.textContent=paused?'播放画面':'暂停画面';label();$('#acts').append(stop);
+
+/* 时间与离开：规则照 0.65.0 的 client.js */
+const PER=[[5,'dawn','清晨','linear-gradient(200deg,rgba(150,190,255,.16),rgba(255,196,170,.07) 60%,transparent)'],[8,'day','白天','none'],[17,'dusk','傍晚','linear-gradient(250deg,rgba(255,150,80,.20),rgba(255,110,120,.08) 55%,transparent)'],[20,'night','夜里','linear-gradient(180deg,rgba(30,44,110,.16),rgba(12,18,54,.20))'],[23,'late','深夜','radial-gradient(60% 70% at 88% 92%,rgba(255,190,110,.16),transparent 70%),linear-gradient(180deg,rgba(6,10,34,.30),rgba(6,10,34,.34))']];
+const STEPS=[0,2,5,8,10,15,20,30,45,60,90,180];
+const pad=n=>String(n).padStart(2,'0');
+function dur(m){return m===0?'还没离开':m<60?m+' 分钟':m%60?(m/60)+' 小时':m/60+' 小时'}
+
+function calc(){
+  const a=STEPS[+$('#away').value],m=+$('#clock').value*15,h=m/60;
+  const p=h<5?PER[4]:PER.filter(x=>h>=x[0]).pop();
+  document.documentElement.dataset.period=p[1];$('.tone').style.background=p[3];
+  $('#oAway').textContent=dur(a);$('#away').setAttribute('aria-valuetext',dur(a));
+  const c=pad(Math.floor(h))+':'+pad(m%60)+' '+p[2];$('#oClock').textContent=c;$('#clock').setAttribute('aria-valuetext',c);
+  const nap=m>=1380||m<420||(m>=750&&m<840),sleepAt=nap?5:30,fishAt=Math.max(10,sleepAt);
+  const slot=m>=390&&m<630?'这个点她可能举着手机跟你说早安。':m>=660&&m<1260?'闲久了，她可能举手机提醒你一句。':m>=1350||m<120?'这个点她可能会劝你早点睡。':'';
+  let n;
+  if(a>=fishAt)n=['cat_01','绕着输入框钓鱼','睡醒了你还没回来。钓到的会记进图鉴。','fish',['empty'],'你不回来，我就钓一条',1];
+  else if(a>=sleepAt)n=['sleep_01','睡着了',nap?'午休和夜里，她只等你 5 分钟。':'平时等你 30 分钟。','sleep',['sleep'],'我没睡，我在想事情'];
+  else if(a>=2)n=['grin_01','玩手机',slot||'刷刷群聊、新闻和朋友圈。','phone',['phone-enter','phone-loop1'],'再刷一条就放下'];
+  else n=['happy_01','托腮看着你','点一下上面的按钮，看她怎么跟着对话走。','idle',['idle'],({dawn:'早，今天从哪件事开始？',day:'我在，你忙你的。',dusk:'天快黑了，歇一会儿？',night:'还在写呀，我陪着。',late:'很晚了，早点睡。'})[p[1]]];
+  $('#nImg').src='img/'+n[0]+'.webp';$('#nT').textContent=n[1];$('#nP').textContent=n[2];
+  play(n[3]+(n[3]==='idle'?p[1]:''),n[4],n[5],n[6]);
+  const late=h>=23||h<5,K=['knock','敲玻璃'],W=['splash','叫醒她'],P=['pillow','抱枕头'],E=['v2-a','偷吃'];
+  const s=a<=15?['talk_01','她敲玻璃，把界面敲亮','有时敲一下，有时连敲三下。',[K]]:a<=60?['chew_03','偷吃，被你抓个正着','她会缩回去，再探出头来。',[E]]:late?['half_01','两种可能，一半一半','刚被你叫醒，或者抱着枕头睡，让小胖鱼替她应门。',[W,P]]:['sleep_01','刚被你叫醒','她在玻璃上敲两下。',[W]];
+  $('#sImg').src='img/'+s[0]+'.webp';$('#sT').textContent=s[1];$('#sP').textContent=s[2];
+  $('#sB').replaceChildren(...s[3].map(([f,t])=>{const b=el('button',{type:'button',className:'go',textContent:'看看：'+t,onclick(){play('splash',[f,'idle'],'这是动画的原片，进 DSH 还会带上界面效果');scrollTo({top:0,behavior:still?'auto':'smooth'})}});b.style.marginRight='8px';return b}));
+}
+const d=new Date();$('#clock').value=d.getHours()*4+Math.floor(d.getMinutes()/15);
+$('#away').oninput=$('#clock').oninput=calc;calc();
+
+/* 三档 */
+const LV=[['安静','sleep_01','只在壁纸里待着，不主动找你。',0],['陪伴','happy_01','闲时玩手机、写留言，打字时凑过来看。',2],['热闹','cheer_01','留言更勤，互动最多。全新安装默认这一档。',4]];
+const NUDGE=['凑近偷看','摇草捣乱','举手机提醒','玻璃留言'];
+function level(i,focus){[...$('#lv').children].forEach((b,j)=>{b.setAttribute('aria-checked',i===j);b.tabIndex=i===j?0:-1;if(i===j&&focus)b.focus()});
+  const n=LV[i][3];$('#hour').replaceChildren(...NUDGE.map((t,j)=>el('div',{className:'slot'+(j<n?' on':''),textContent:j<n?(n===4?t:'四件里的一件'):'这次不来'})))}
+LV.forEach(([n,img,t],i)=>{const b=el('button',{type:'button',onclick:()=>level(i)},el('img',{src:'img/'+img+'.webp',alt:''}),el('span',{},el('b',{textContent:n}),el('span',{textContent:t})));b.setAttribute('role','radio');$('#lv').append(b)});
+$('#lv').onkeydown=e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const i=[...$('#lv').children].findIndex(b=>b.getAttribute('aria-checked')==='true');level((i+k+3)%3,true)};
+level(2);
+
+/* 小票 */
+const JOB=[['approval','等你点头','有个操作要你批准','等你批准'],['error','这边翻车了','回去看看报错','出错'],['done','收工啦','活干完了','收工']];
+function slip(j){$('.slip')?.remove();$('#box').append(el('button',{type:'button',className:'slip '+j[0],title:'点一下收起',onclick(){this.remove()}},el('b',{textContent:j[1]}),el('span',{textContent:j[2]})))}
+JOB.forEach(j=>$('#job').append(el('button',{type:'button',textContent:j[3],onclick:()=>slip(j)})));slip(JOB[0]);
+
+/* 小剧场 */
+const SH=[['凑近偷看','sus_01','在写什么，给本鱼看看','你连续打字时'],['摇草捣乱','chuckle_01','晃一晃，你还写得下去吗','打字时偶尔出现'],['偷吃','chew_01','我刚刚什么也没吃','你闲下来时'],['玩手机','grin_01','再刷一条就放下','你闲下来时'],['看新闻','talk_01','有件有意思的事，想指给你看','你闲着的时候'],['刷朋友圈','heart_01','看看大家都在干嘛','你闲着的时候'],['被撞见','oops_01','……被发现了','你突然动鼠标、碰键盘时'],['玻璃留言','heart_01','趁你不在，写给你的','你离开一会儿后'],['画小鱼','joy_01','画得像吧','你离开一会儿后'],['隔玻璃拉鱼','cheer_01','过来，别躲','你夸她时'],['整理头发','sulk_01','没人理我，那就玩会儿头发','好久没人理她时'],['生气','pout_01','哼','你逗她时'],['打哈欠','half_01','有点困了','很久没人理她时'],['睡着又被叫醒','sleep_01','我没睡，我在想事情','你离开很久再回来'],['翻完资料回来','oops_01','找到了，都在这儿','她帮你干活时']];
+function line(s,b){for(const x of $('#show').children)if(!x.disabled)x.setAttribute('aria-pressed',x===b);$('#line').replaceChildren(el('q',{textContent:s[2]}),el('span',{textContent:s[3]}))}
+SH.forEach(s=>{const b=el('button',{type:'button',onclick:()=>line(s,b)},el('img',{src:'img/'+s[1]+'.webp',alt:''}),el('span',{textContent:s[0]}));$('#show').append(b)});
+$('#show').append(el('button',{type:'button',disabled:true,title:'先在启动时撞见一次，解锁成就后才能回放'},el('img',{src:'img/shock_01.webp',alt:''}),el('span',{textContent:'？？？ · 未解锁'})));
+line(SH[0],$('#show').firstChild);
+
+/* 素材包预览: 点一下切换安装状态, 上面切完整/轻量 */
+const PACKS=[['深色壁纸',323,132,'深色主题'],['浅色壁纸',353,132,'浅色主题'],['开屏动画',30,19,'V1–V5 + 群主'],['小赖字体',26,26,'手写字体'],['内置图库',35,14,'内置的图']];
+let packTier='full';const packOn=new Set(['深色壁纸']);
+function drawPacks(){
+  document.querySelectorAll('#tier button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tier===packTier)));
+  const box=$('#packs');box.replaceChildren();
+  PACKS.forEach(p=>{const size=packTier==='full'?p[1]:p[2];const on=packOn.has(p[0]);
+    const b=el('button',{type:'button',className:'pack',onclick:()=>{on?packOn.delete(p[0]):packOn.add(p[0]);drawPacks()}},
+      el('b',{textContent:p[0]}),el('span',{textContent:p[3]}),el('span',{textContent:(packTier==='full'?'完整版 · ':'轻量版 · ')+size+' MB'}),on?el('i',{className:'done',textContent:'已装'}):'');
+    b.setAttribute('aria-pressed',String(on));box.append(b);});
+  $('#packSummary').textContent=(packTier==='full'?'完整素材':'轻量素材')+' · 已装 '+packOn.size+' 个';
+}
+$('#tier').onclick=e=>{const b=e.target.closest('button[data-tier]');if(!b)return;packTier=b.dataset.tier;drawPacks()};
+drawPacks();
+
+/* 限时鱼：标出离今天最近的一条 */
+const FI=[['R1 纪念鱼','1 月 18–22 日',1,18,1,22],['巧克力鱼','2 月 13–15 日',2,13,2,15],['整蛊鱼','4 月 1–2 日',4,1,4,2],['南瓜灯鱼','10 月 31 日–11 月 1 日',10,31,11,1],['圣诞袜鱼','12 月 24–25 日',12,24,12,25],['跨年鱼','12 月 31 日–1 月 2 日',12,31,1,2]];
+const t0=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const wait=f=>{let best=1e9;for(const y of[-1,0,1]){const Y=t0.getFullYear()+y,a=new Date(Y,f[2]-1,f[3]),b=new Date(Y+(f[4]<f[2]?1:0),f[4]-1,f[5]);if(b<t0)continue;best=Math.min(best,Math.max(0,Math.round((a-t0)/864e5)))}return best};
+const W=FI.map(wait),mn=Math.min(...W);
+FI.forEach((f,i)=>{const li=el('li',{},el('b',{textContent:f[0]}),f[1]);if(W[i]===mn){li.className='next';li.append(el('br'),el('em',{textContent:mn?`还有 ${mn} 天`:'今天就能钓到'}))}$('#fish').append(li)});
+</script>
+</body>
+</html>
