@@ -35,6 +35,34 @@ dsh plugin --profile desktop add "E:\你的路径\dsh-fishbowl-0.65.0.tgz"
 
 运行环境：Windows 10/11 + DSH 桌面版 0.2.x / 0.3.x。素材装在本机 `~/.dsh/wallpaper/`（这台电脑上指向的壁纸数据目录），不会上传。
 
+## 下载区怎么用？下载慢可以手动装素材
+
+下载区里只有 **1 个是插件本体**，其余 9 个都是素材包，别装错啦：
+
+- **`dsh-fishbowl-0.65.0.tgz`** —— 核心插件包，约 24 MB。**只有这个要装进 DSH**：插件页 →「添加插件」→ 填它的本地绝对路径；装完完整重启一次 DSH。
+- **`dsh-fishbowl-*.tar.gz`** —— 素材包，**不是插件**，不要用「添加插件」装。它们就是「设置 → 鱼缸 → 素材包」里那些包；解压到壁纸数据目录就能用。
+
+| 文件 | 是什么 | 大小（完整 / 轻量） |
+|---|---|---|
+| `dsh-fishbowl-segments-dark-0.65.0.tar.gz` / `…dark-lite…` | 深色主题的壁纸片段 | 323 MB / 132 MB |
+| `dsh-fishbowl-segments-light-0.65.0.tar.gz` / `…light-lite…` | 浅色主题的壁纸片段 | 353 MB / 132 MB |
+| `dsh-fishbowl-splash-0.65.0.tar.gz` / `…splash-lite…` | 开屏动画（V1–V5 + 群主插播） | 30 MB / 19 MB |
+| `dsh-fishbowl-fonts-0.65.0.tar.gz` | 小赖字体 | 26 MB |
+| `dsh-fishbowl-gallery-0.65.0.tar.gz` / `…gallery-lite…` | 内置图库（两条内置壁纸） | 35 MB / 14 MB |
+
+### 手动装素材：下载 → 解压 → 合并进壁纸数据目录
+
+1. 下载需要的 `.tar.gz`。省心组合：深色主题 = `segments-dark` + `gallery` + `splash` + `fonts`；浅色主题把 `segments-dark` 换成 `segments-light`。嫌大就选文件名带 `-lite` 的（4 Mbps 轻量版，省空间、画质略低；`fonts` 没有轻量版）。
+2. 解压，会看到 `segments/`、`splash/`、`fonts/`、`media/` 这些文件夹。
+3. 把文件夹**合并进壁纸数据目录**：
+   - 默认：`C:\Users\<你的用户名>\.dsh\wallpaper\`
+   - 如果设过环境变量 `DSH_WALLPAPER_DIR`（比如在 E 盘），就用那个目录。
+   - 提示同名文件时合并/覆盖即可。
+4. 回到 DSH 的「设置 → 鱼缸 → 素材包」，刷新或重开设置页，已经解压的包会显示为「已安装」。
+5. **完整版和轻量版二选一，不要混装**（文件名相同会互相覆盖）；深色和浅色片段可以都装。
+
+> 核心包本身不带壁纸视频。装完核心包后如果壁纸空着，先按上面装一个图库/壁纸片段包，或者在图库里导入自己的 MP4。
+
 ## 0.65.0 更新
 
 - 待机小剧本新增「看书」「玩掌机」，深浅主题各一套
