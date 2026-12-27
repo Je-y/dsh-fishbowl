@@ -710,6 +710,45 @@ export function apply(ctx) {
         return;
       }
 
+      // 插件自带素材：戳小胖鱼的反馈音效与爆炸特效（只读；支持 Range，<video> 拖动/重播更稳）。
+      if (route.startsWith('/asset/poke/') && (method === 'GET' || method === 'HEAD')) {
+        const name = route.slice('/asset/poke/'.length);
+        if (!/^[a-z0-9_-]{1,32}\.(wav|webm)$/.test(name)) {
+          sendJson(res, 404, { ok: false, rejected: ['没有这个素材'] });
+          return;
+        }
+        const filePath = join(HERE, 'assets', 'poke', name);
+        let info;
+        try {
+          info = await stat(filePath);
+        } catch {
+          sendJson(res, 404, { ok: false, rejected: ['没有这个素材'] });
+          return;
+        }
+        const range = parseRange(req.headers.range, info.size);
+        if (range === null && req.headers.range) {
+          res.writeHead(416, { 'content-range': `bytes */${info.size}` });
+          res.end();
+          return;
+        }
+        const start = range ? range.start : 0;
+        const end = range ? range.end : info.size - 1;
+        const headers = {
+          'content-type': name.endsWith('.wav') ? 'audio/wav' : 'video/webm',
+          'accept-ranges': 'bytes',
+          'content-length': String(end - start + 1),
+          'cache-control': 'private, max-age=0, must-revalidate',
+        };
+        if (range) headers['content-range'] = `bytes ${start}-${end}/${info.size}`;
+        res.writeHead(range ? 206 : 200, headers);
+        if (method === 'HEAD') {
+          res.end();
+          return;
+        }
+        pipeToResponse(createReadStream(filePath, { start, end }), res, (error) => log(`戳鱼素材流失败: ${error?.message || error}`));
+        return;
+      }
+
       if (route.startsWith('/media/') && (method === 'GET' || method === 'HEAD')) {
         const id = route.slice('/media/'.length).replace(/[^0-9a-f]/gi, '');
         void appendAccess(`${method} ${route} range=${req.headers.range ?? '-'}`);

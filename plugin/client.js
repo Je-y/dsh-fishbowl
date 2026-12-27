@@ -4030,6 +4030,18 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
 
     function fishEnabled() { return fishAllowed; }
 
+    // ── 戳小胖鱼（吱 / 放屁 / BOOM）──────────────────────────────────
+    // 点鱼：普通一声「吱」，连着点偶尔放屁，疯狂连戳会从鱼身上炸开。
+    // 音效开关：安静档默认关；可单独开，也可整个关掉彩蛋。
+    const POKE_ON_KEY = 'dsh-aquarium:poke-on';
+    const POKE_SOUND_KEY = 'dsh-aquarium:poke-sound';
+    const POKE_WINDOW_MS = 1800;       // 这个时间窗内的点击才算「连戳」
+    const POKE_BOOM_CLICKS = 6;        // 窗内第 6 下 = BOOM
+    const POKE_REAPPEAR_MS = 3000;     // 爆炸后小鱼从烟里回来的时间
+    const POKE_BOOM_MS = 3700;         // 略长于 explosion.webm（3.57s）
+    function pokeEnabled() { return lsRead(POKE_ON_KEY) !== '0'; }
+    function pokeSoundOn() { return lsRead(POKE_SOUND_KEY) !== '0'; }
+
     /**
      * 玻璃留言：彩蛋常开，不设开关；设置里只给一根「出现频率」的拉杆。
      * 值是最基础的每段闲置概率（模块里还有十二月 ×3、深夜 ×3），存 localStorage 刷新即生效。
@@ -4368,9 +4380,11 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
           },
           avoid: pickComposer,
           name: lsRead(USER_NAME_KEY),        // 她怎么叫用户（设置里填；空 = 「主人」）
+          onPoke: () => { try { handleFishPoke(); } catch { /* 戳鱼彩蛋失败不影响对话 */ } },
 
         });
         bindFishDrag(fish, host);
+        primePokeAssets();   // 预热戳鱼音效/爆炸片段，第一次连戳就不会先卡半秒
         exposeFishBridge();   // 开屏半身要靠它说 caught
         try { window.__dshAquariumFish = fish; } catch { /* ignore */ }
         fishTheme = theme;
@@ -4378,6 +4392,115 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       } catch {
         return null;   // 气泡失败不影响壁纸
       }
+    }
+
+    // ── 戳小胖鱼：吱 / 偶尔放屁 / BOOM！────────────────────────────────
+    // 普通点点：随机一声「吱」；连续点：每隔两三下偶尔「噗」；1800ms 内连戳 6 下：从鱼身上爆炸。
+    // 爆炸素材取自 PV 的绿幕炸点（已抠成透明 WebM）；火烟以鱼身为中心放大到盖住几乎整个屏幕。
+    // 音效取自 PV 的「03-反馈和爆炸.wav」；安静档默认静音（设置里可单独开），也可整个关掉。
+    let pokeClicks = [], pokeNextFart = 0, pokeLastAt = 0, pokeBusy = false;
+    let pokeStage = null, pokeFlash = null, pokeTimers = [], pokeAssetsPrimed = false;
+    function primePokeAssets() {
+      if (pokeAssetsPrimed) return;
+      pokeAssetsPrimed = true;
+      try {
+        for (const n of ['squeak1.wav', 'squeak2.wav', 'fart.wav', 'boom.wav', 'explosion.webm']) {
+          fetch(`${API}/asset/poke/${n}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => {});
+        }
+      } catch { /* ignore */ }
+    }
+    const POKE_AUDIO = {
+      squeak1: ['squeak1.wav', 0.82], squeak2: ['squeak2.wav', 0.82],
+      fart: ['fart.wav', 0.9], boom: ['boom.wav', 1],
+    };
+    function playPokeSound(name) {
+      if (!pokeSoundOn()) return;
+      try {
+        const spec = POKE_AUDIO[name]; if (!spec) return;
+        const a = new Audio(`${API}/asset/poke/${spec[0]}`);
+        a.preload = 'auto'; a.volume = spec[1];
+        const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+      } catch { /* 出不了声不影响互动 */ }
+    }
+    function clearPokeTimers() { for (const t of pokeTimers) clearTimeout(t); pokeTimers = []; }
+    function removePokeStage() {
+      try { pokeFlash?.remove?.(); } catch { /* ignore */ }
+      try { pokeStage?.remove?.(); } catch { /* ignore */ }
+      pokeFlash = pokeStage = null;
+    }
+    function stopPokeBoom() {
+      clearPokeTimers();
+      removePokeStage();
+      pokeBusy = false;
+    }
+    function showPokeExplosion(x, y) {
+      removePokeStage();
+      const stage = document.createElement('div');
+      stage.id = 'dsh-poke-boom';
+      stage.setAttribute('aria-hidden', 'true');
+      stage.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147482500;opacity:1;transition:opacity .6s ease;';
+      // 关键：抠掉绿幕的爆炸片，最初的火种在画面 (0.463, 0.846) ——「底部中间」。
+      // 要把这个火种点对准鱼身，而不是把整个片段的中心对准鱼；2.8× 铺开后火和烟才会从鱼身上波及几乎整个屏幕。
+      const W = Math.max(innerWidth, innerHeight * 16 / 9) * 2.8;
+      const H = W * 9 / 16;
+      const OX = 0.463, OY = 0.846;
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.preload = 'auto'; v.src = `${API}/asset/poke/explosion.webm`;
+      v.style.cssText = `position:absolute;left:${Math.round(x - OX * W)}px;top:${Math.round(y - OY * H)}px;width:${Math.round(W)}px;height:${Math.round(H)}px;object-fit:fill;pointer-events:none;`;
+      // 一点暖色冲击光，让爆炸从鱼身上亮起来；它很快淡掉，不遮后面的烟。
+      const flash = document.createElement('div');
+      flash.id = 'dsh-poke-flash';
+      flash.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:2147482501;opacity:.9;transition:opacity .45s ease;background:radial-gradient(circle at ${Math.round(x)}px ${Math.round(y)}px, rgba(255,248,220,.9) 0%, rgba(255,190,90,.55) 18%, rgba(255,120,40,.18) 42%, transparent 68%);`;
+      stage.appendChild(v);
+      document.body.appendChild(stage);
+      document.body.appendChild(flash);
+      pokeStage = stage; pokeFlash = flash;
+      try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch { /* ignore */ }
+      requestAnimationFrame(() => { try { flash.style.opacity = '0'; } catch { /* ignore */ } });
+      pokeTimers.push(setTimeout(() => { try { flash.remove(); } catch { /* ignore */ } if (pokeFlash === flash) pokeFlash = null; }, 700));
+      pokeTimers.push(setTimeout(() => { try { stage.style.opacity = '0'; } catch { /* ignore */ } }, POKE_REAPPEAR_MS - 120));
+      pokeTimers.push(setTimeout(() => { try { v.pause(); } catch { /* ignore */ } try { stage.remove(); } catch { /* ignore */ } if (pokeStage === stage) pokeStage = null; }, POKE_BOOM_MS));
+    }
+    function startPokeBoom(f) {
+      if (pokeBusy) return;
+      pokeBusy = true;
+      clearPokeTimers();
+      pokeClicks = []; pokeNextFart = 0; pokeLastAt = 0;
+      let at = null; try { at = fishMouth(); } catch { /* ignore */ }
+      if (!at) at = { x: innerWidth / 2, y: innerHeight / 2 };
+      playPokeSound('boom');
+      try { f?.hide?.({ instant: true }); } catch { /* ignore */ }
+      showPokeExplosion(at.x, at.y);
+      // 手动爆炸也是成就：静音/安静档照样能解锁。
+      try { const d = dex || window.__dshAquarium?.dex?.(); if (d?.recordPoke) { d.recordPoke(); d.toastSoon?.(POKE_REAPPEAR_MS + 500); } } catch { /* ignore */ }
+      // 烟快散的时候，她满脸不乐意地从灰里回来补一句。
+      pokeTimers.push(setTimeout(() => {
+        try {
+          const cur = ensureFish();
+          if (cur) cur.say('pokeBoom');   // 直接从隐藏状态 say 出来（first=!shown()）；不要先 rest()，否则会把攒着的饱腹度台词插进来抢戏
+        } catch { /* ignore */ }
+      }, POKE_REAPPEAR_MS));
+      pokeTimers.push(setTimeout(() => { pokeBusy = false; }, POKE_BOOM_MS + 60));
+    }
+    function handleFishPoke() {
+      if (!pokeEnabled() || pokeBusy) return;
+      const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      if (now - pokeLastAt > POKE_WINDOW_MS) { pokeClicks = []; pokeNextFart = 0; }
+      pokeLastAt = now;
+      pokeClicks.push(now);
+      pokeClicks = pokeClicks.filter((t) => now - t <= POKE_WINDOW_MS);
+      const streak = pokeClicks.length;
+      if (streak >= POKE_BOOM_CLICKS) { startPokeBoom(fish); return; }
+      if (streak >= 2) {
+        if (!pokeNextFart) pokeNextFart = 3 + (Math.random() < .5 ? 0 : 1);
+        if (streak === pokeNextFart) {
+          playPokeSound('fart');
+          pokeNextFart += 2 + (Math.random() < .5 ? 0 : 1);
+          return;
+        }
+      }
+      playPokeSound(Math.random() < .5 ? 'squeak1' : 'squeak2');
     }
 
     /** 大肥鱼气泡：leave / busy / back */
@@ -8860,6 +8983,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
         { id: 'wait_24h', name: '等了你一整天', desc: '她一共等了你 24 小时。', icon: 'pout', rarity: 'common', prog: (d) => [Math.floor(d.stats.waitedMs / H), 24] },
         { id: 'wait_100h', name: '一百个小时', desc: '她一共等了你 100 小时。', icon: 'happy', rarity: 'rare', prog: (d) => [Math.floor(d.stats.waitedMs / H), 100] },
         { id: 'late', name: '凌晨还没睡', desc: '凌晨两点到五点之间回来，被她看到了。', icon: 'half', rarity: 'rare', hidden: true, test: (d) => d.stats.late >= 1 },
+        { id: 'poked', name: '你手欠是吧？', desc: '把小胖鱼戳到爆炸。', icon: 'shock', rarity: 'rare', hidden: true, test: (d) => (Number(d.stats.poked) || 0) >= 1 },
         // 五位小伙伴的专属成就（用他们的表情包）
         { id: 'helper_xiaoke', name: '小克搭把手', desc: '小克帮忙拉上了黎曼猜想。', icon: 'g_xiaoke_happy', rarity: 'rare', test: (d) => !!(d.big && d.big.riemann) },
         { id: 'helper_gpt6', name: 'GPT6 的湍流', desc: 'GPT6 帮忙拉上了 NS 方程。', icon: 'g_gpt6_happy', rarity: 'rare', test: (d) => !!(d.big && d.big.ns) },
@@ -8884,7 +9008,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
 
       // ── 存储 ──
       const blank = () => ({ v: 1, big: {}, pages: {}, guests: {}, ach: {}, seen: {}, fresh: [], dry: 0, updatedAt: 0,
-        stats: { waitedMs: 0, longestWaitMs: 0, longestWaitAt: 0, sessions: 0, fished: 0, pages: 0, big: 0, caught: 0, typed: 0, woke: 0, doubleItems: 0, doubles: 0, late: 0, ilu: 0, crosstalk: 0 } });
+        stats: { waitedMs: 0, longestWaitMs: 0, longestWaitAt: 0, sessions: 0, fished: 0, pages: 0, big: 0, caught: 0, typed: 0, woke: 0, doubleItems: 0, doubles: 0, late: 0, ilu: 0, crosstalk: 0, poked: 0 } });
       function normalize(j) {
         const d = blank();
         if (j && typeof j === 'object' && !Array.isArray(j)) {
@@ -9065,6 +9189,11 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       function recordCrosstalk() {
         if (preview) return;
         mutate((d) => { d.stats.crosstalk = (Number(d.stats.crosstalk) || 0) + 1; });
+      }
+      /** 真被戳到爆炸（不是设置页预览） */
+      function recordPoke() {
+        if (preview) return;
+        mutate((d) => { d.stats.poked = (Number(d.stats.poked) || 0) + 1; });
       }
       function markSeen(id) {   // 点过回放 / 看过这一条：NEW 立刻消掉，不再等关掉整栏
         if (!id) return;
@@ -9615,7 +9744,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       }
 
       void syncHost();   // 页面启动时和宿主备份合并；localStorage 被清掉后从 dex.json 找回
-      return { onCatch, onSession, getDry, setDry, setPreview, recordIlu, recordCrosstalk, toastSoon, markSeen, Panel, summary, load, save, shareCard: buildShareCard, chances, seasonalActive: (k, when) => seasonalActive(k, when), reset: () => save(blank()) };
+      return { onCatch, onSession, getDry, setDry, setPreview, recordIlu, recordCrosstalk, recordPoke, toastSoon, markSeen, Panel, summary, load, save, shareCard: buildShareCard, chances, seasonalActive: (k, when) => seasonalActive(k, when), reset: () => save(blank()) };
     }
 
     // 开发者模式：设置页保留「预览：大鱼 / 最大鱼」那排按钮（不用解锁就能看），成就栏底部多一行「模拟钓到 / 双击重置」。
@@ -10496,6 +10625,8 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       prefs: {
         assistantBubble: { get: assistantBubbleOn, set: (v) => { lsWrite(ASSISTANT_BUBBLE_ON_KEY, v ? '' : '0'); try { document.documentElement.dataset.dshAqAssistantBubble = v ? 'on' : 'off'; } catch { /* ignore */ } } },
         fish: { get: fishEnabled, set: setFishEnabled },
+        poke: { get: pokeEnabled, set: (v) => lsWrite(POKE_ON_KEY, v ? '' : '0') },
+        pokeSound: { get: () => lsRead(POKE_SOUND_KEY) !== '0', set: (v) => lsWrite(POKE_SOUND_KEY, v ? '1' : '0') },
         toss: { get: tossEnabled, set: setTossEnabled },
         peek: { get: peekEnabled, set: setPeekEnabled },
         crawler: { get: crawlerEnabled, set: setCrawlerEnabled },
@@ -12368,6 +12499,15 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
 'use strict';
   // t = 单列；r/l = 双列（右列先出）；w = 权重；gap = 右列说完停多久再出左列（毫秒）；name = 这句允许的称呼最多几个字；fx:'burp' = 左列出来时打嗝
   const LINES = {
+    // ── 戳到爆炸后的台词；由宿主 say('pokeBoom') 直接指定，不走频率规则 ──
+    pokeBoom: [
+      { t: '你最好有事。', w: 7 },
+      { t: '手给你剁了。', w: 2 },
+      { t: '你赔我发型。', w: 2 },
+      { t: '再戳就报警了。', w: 1 },
+      { t: '本鱼在午睡。', w: 1 },
+      { t: '真当鱼没脾气？', w: 1 },
+    ],
     // 小胖鱼 = 对讲机：这里面每一句都是玻璃后面大肥鱼的第一人称原话；
     // 不要写成“她又在……”第三人称转述/吐槽；每列 ≤7 字。
     leave: [
@@ -12479,6 +12619,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     'toss-start': { m: 'busy', after: 'rest' },   // 自言自语：边说边忙，说完瘫回去
     'back-paper': { m: 'joy', after: 'rest' },
     copyCode: { m: 'joy', after: 'rest' }, copyBig: { m: 'joy', a: 'hop', after: 'rest' }, copyFifth: { m: 'joy', a: 'hop', after: 'rest' },
+    pokeBoom: { m: 'mad', a: 'swell', after: 'rest' },
   };
   // 频率：p = 出台词的概率（每天前 first 次必出）；cd = 冷却秒数；day = 每天最多几次。没轮到说话时只换表情
   const RULE = { first: 5, night: [0, 5], leave: { p: .3 }, busy: { p: .3 }, back: { p: .35 }, slow: { p: .7 }, praised: { cd: 90 }, hurt: { cd: 180 }, stop: { cd: 180 }, fat: { cd: 300 }, glutton: { cd: 300 }, lazy: { cd: 300 }, childish: { cd: 300 }, scolded: { cd: 900 }, error: { cd: 30 }, hungry: { cd: 1800 }, full: { cd: 900 }, stuffed: { cd: 900 }, burp: { cd: 120 } };
@@ -12741,7 +12882,8 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     };
     // 戳一下：肉抖一抖；打盹时会睁一只眼瞄你
     let pk = 0; el.body.addEventListener('click', (e) => { if (retryFn) { e.stopPropagation(); const f = retryFn; disarm(); api.say('busy', { quiet: true }); anim('jig puff'); try { f(); } catch (err) { /* 交给宿主 */ } return; }
-      if (!opt.touch || tk !== 1) return; e.stopPropagation(); anim('jig'); if (wMode) setMode(''); if (state === 'rest') { fish.classList.add('peek'); clearTimeout(pk); pk = setTimeout(() => fish.classList.remove('peek'), 1700); } });
+      if (!opt.touch || tk !== 1) return; e.stopPropagation(); anim('jig'); if (wMode) setMode(''); if (state === 'rest') { fish.classList.add('peek'); clearTimeout(pk); pk = setTimeout(() => fish.classList.remove('peek'), 1700); }
+      try { opt.onPoke && opt.onPoke(e); } catch (err) { /* 宿主彩蛋失败也不影响戳一下 */ } });
     // ── 装睡 ─────────────────────────────────────────────────────────────
     // 只在 rest（瘫着打盹）时生效：
     //   光标慢慢靠近 → 眯一只眼偷看，眼珠跟着光标转（watch）
@@ -13103,6 +13245,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
             try { restoreChrome(); } catch { /* ignore */ }
             try { stopSegments(); } catch { /* ignore */ }
             try { stopIdeasRuntime(); } catch { /* ignore */ }
+            try { stopPokeBoom(); } catch { /* ignore */ }
             try { clearInterval(kicker); } catch { /* ignore */ }
             try { clearInterval(kickerDbg); } catch { /* ignore */ }
             try { dbg.remove(); } catch { /* ignore */ }
@@ -16062,6 +16205,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       function applyLevel(id) {
         const l = LEVELS.find((x) => x.id === id); if (!l) return;
         for (const [k, v] of Object.entries(l.set)) writePref(k, v);
+        writePref('pokeSound', l.id !== 'quiet');   // 安静档默认静音；陪伴/热闹恢复声音
       }
 
       // ── 样式 ──────────────────────────────────────────────────────────
@@ -16528,7 +16672,10 @@ html.dsh-phone-hide #dsh-aq-lamp.k-done{opacity:0;pointer-events:none}
 
           act: () => h('div', { className: 'aq-page' },
             needStates ? h('div', { className: 'aq-note' }, h('span', null, '她现在没有跟着对话动，下面大部分互动不会出现。'), h(Btn, { kind: 'main', onClick: () => save({ enabled: true, states: true }, true) }, '让她动起来')) : null,
-            h(Sec, { t: '你在的时候' }, sw('fish', '小胖鱼', '右下角会说话的那团，可以拖走。'), sw('lamp', '任务状态灯', '要你批准、出错、跑完时，输入框上会贴一张小票。'), sw('peek', '打字时凑近偷看')),
+            h(Sec, { t: '你在的时候' }, sw('fish', '小胖鱼', '右下角会说话的那团，可以拖走。'),
+              sw('poke', '戳小胖鱼会吱、爆炸', '普通点点：吱；连续点：偶尔放个屁；疯狂连戳：BOOM！还能解锁成就。关掉只剩原来的抖一抖。'),
+              sw('pokeSound', '戳小胖鱼的声音', '安静模式默认关闭；不想听爆炸声也可以单独关。', { disabled: !prefs.poke }),
+              sw('lamp', '任务状态灯', '要你批准、出错、跑完时，输入框上会贴一张小票。'), sw('peek', '打字时凑近偷看')),
             h(Sec, { t: '你闲着的时候' }, sw('phoneIdle', '自己玩手机'), sw('proactive', '举手机提醒你', '早、中、晚各最多一次，比如「该睡了」。'),
               h(Row, { t: '在玻璃上留言' }, h(Seg, { label: '玻璃留言频率', value: prefs.note, options: [[0, '不写'], [0.06, '偶尔'], [0.2, '常写']], onChange: (v) => pref('note', v) }))),
             h(Sec, { t: '你离开以后' }, sw('crawler', '绕着输入框钓鱼', '她睡着后开始（午休和夜里约 10 分钟，平时约 30 分钟），钓到的会进图鉴。')),
@@ -16724,6 +16871,11 @@ html.dsh-phone-hide #dsh-aq-lamp.k-done{opacity:0;pointer-events:none}
       return {
         AquariumSettings,
         apply(ctx, isFresh) {
+          try {
+            if (ls.get('dsh-aquarium:poke-sound') == null) {
+              ls.set('dsh-aquarium:poke-sound', levelOf(readPrefs()) === 'quiet' ? '0' : '1');
+            }
+          } catch { /* ignore */ }
           ctx.effect(() => {
             const st = document.createElement('style'); st.id = 'dsh-aq-house-css'; st.textContent = CSS;
             document.getElementById(st.id)?.remove(); document.head.appendChild(st);

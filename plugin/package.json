@@ -50,6 +50,7 @@
     "docs/plugin-detail.zh.md",
     "docs/plugin-detail.en.md",
     "docs/assets",
+    "assets/poke",
     "assets/official.json",
     "assets/state.json",
     "assets/chat",
