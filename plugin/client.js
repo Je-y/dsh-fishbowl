@@ -4035,10 +4035,15 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     // 音效开关：安静档默认关；可单独开，也可整个关掉彩蛋。
     const POKE_ON_KEY = 'dsh-aquarium:poke-on';
     const POKE_SOUND_KEY = 'dsh-aquarium:poke-sound';
-    const POKE_WINDOW_MS = 1800;       // 这个时间窗内的点击才算「连戳」
-    const POKE_BOOM_CLICKS = 6;        // 窗内第 6 下 = BOOM
-    const POKE_REAPPEAR_MS = 3000;     // 爆炸后小鱼从烟里回来的时间
-    const POKE_BOOM_MS = 3700;         // 略长于 explosion.webm（3.57s）
+    const POKE_RATE_WINDOW_MS = 3000;  // 滑动窗口：只看最近 3 秒
+    const POKE_BOOM_CLICKS = 4;        // 至少要点到第 4 下，还要满足下面的点击频率
+    const POKE_BOOM_RATE = 5;          // 点击频率 ≥ 5 次/秒才会触发爆炸
+    const POKE_SQUEAK_SHARP_RATE = 3;  // 点击频率 ≥ 3 次/秒时，「吱」换成更尖的高音版本
+    const POKE_BOOM_CD_MS = 20000;     // 爆炸冷却 20 秒
+    const POKE_LAUGH_CHANCE = 0.3;     // BOOM 后偶尔才笑：30%
+    const POKE_ANIM_RATE = 1.95;       // 在上一版 1.3× 的基础上再快 50%：1.3 × 1.5 = 1.95×
+    const POKE_REAPPEAR_MS = Math.round(3000 / POKE_ANIM_RATE);   // ≈2308ms：烟快散时回来
+    const POKE_BOOM_MS = Math.round(3700 / POKE_ANIM_RATE);       // ≈2846ms：略长于 3.57s 片源 / 1.3
     function pokeEnabled() { return lsRead(POKE_ON_KEY) !== '0'; }
     function pokeSoundOn() { return lsRead(POKE_SOUND_KEY) !== '0'; }
 
@@ -4395,32 +4400,86 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     }
 
     // ── 戳小胖鱼：吱 / 偶尔放屁 / BOOM！────────────────────────────────
-    // 普通点点：随机一声「吱」；连续点：每隔两三下偶尔「噗」；1800ms 内连戳 6 下：从鱼身上爆炸。
+    // 普通点点：每点一下随机一声「吱」；连续点：偶尔「噗」；最近 3 秒内点到 4 下且频率 ≥ 5 次/秒：从鱼身上爆炸。
+    // 爆炸后冷却 20 秒；最后的笑声 30% 概率偶尔带上（爆炸音只含爆炸，不包含 PV 里手动快速点的那串音效）。
     // 爆炸素材取自 PV 的绿幕炸点（已抠成透明 WebM）；火烟以鱼身为中心放大到盖住几乎整个屏幕。
     // 音效取自 PV 的「03-反馈和爆炸.wav」；安静档默认静音（设置里可单独开），也可整个关掉。
-    let pokeClicks = [], pokeNextFart = 0, pokeLastAt = 0, pokeBusy = false;
+    let pokeClicks = [], pokeNextFart = 0, pokeLastAt = 0, pokeBusy = false, pokeBoomReadyAt = 0;
     let pokeStage = null, pokeFlash = null, pokeTimers = [], pokeAssetsPrimed = false;
-    function primePokeAssets() {
-      if (pokeAssetsPrimed) return;
-      pokeAssetsPrimed = true;
-      try {
-        for (const n of ['squeak1.wav', 'squeak2.wav', 'fart.wav', 'boom.wav', 'explosion.webm']) {
-          fetch(`${API}/asset/poke/${n}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => {});
-        }
-      } catch { /* ignore */ }
-    }
     const POKE_AUDIO = {
-      squeak1: ['squeak1.wav', 0.82], squeak2: ['squeak2.wav', 0.82],
-      fart: ['fart.wav', 0.9], boom: ['boom.wav', 1],
+      squeak1: ['squeak1.wav', 0.82], squeak2: ['squeak2.wav', 0.82], squeakHigh: ['squeak-high.wav', 0.82],
+      fart: ['fart.wav', 0.9], boom: ['boom.wav', 1], laugh: ['laugh.wav', 0.82],
     };
+    // 音频全走 Web Audio 预解码的 AudioBuffer：第一次点击直接用已经解好的 buffer，不会像
+    // `new Audio(url)` 那样在第一次点击时才去请求 / 解码、卡半天或只放出半截；多个点击的
+    // source 各自独立，重叠时也不会把上一个截断。
+    let pokeAudioCtx = null, pokeAudioBuffers = Object.create(null), pokeAudioLoading = Object.create(null);
+    function pokeAudioContext() {
+      if (pokeAudioCtx) return pokeAudioCtx;
+      try {
+        const AC = (typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext))
+          || (typeof AudioContext !== 'undefined' ? AudioContext : null);
+        if (AC) pokeAudioCtx = new AC();
+      } catch { pokeAudioCtx = null; }
+      return pokeAudioCtx;
+    }
+    function loadPokeAudio(name) {
+      if (pokeAudioBuffers[name]) return Promise.resolve(pokeAudioBuffers[name]);
+      if (pokeAudioLoading[name]) return pokeAudioLoading[name];
+      const spec = POKE_AUDIO[name]; if (!spec) return Promise.resolve(null);
+      const promise = fetch(`${API}/asset/poke/${spec[0]}`)
+        .then((r) => { if (!r.ok) throw new Error(`poke audio ${r.status}`); return r.arrayBuffer(); })
+        .then((data) => new Promise((resolve, reject) => {
+          const ac = pokeAudioContext();
+          if (!ac) { reject(new Error('AudioContext unavailable')); return; }
+          try {
+            const result = ac.decodeAudioData(data, resolve, reject);
+            if (result && typeof result.then === 'function') result.then(resolve, reject);
+          } catch (error) { reject(error); }
+        }))
+        .then((buffer) => { pokeAudioBuffers[name] = buffer; return buffer; })
+        .catch(() => { delete pokeAudioLoading[name]; return null; });
+      pokeAudioLoading[name] = promise;
+      return promise;
+    }
+    function playPokeBuffer(name, buffer, ac) {
+      if (!buffer || !ac || !pokeSoundOn()) return;
+      try {
+        if (ac.state === 'suspended') { const resumed = ac.resume(); if (resumed && resumed.catch) resumed.catch(() => {}); }
+        const spec = POKE_AUDIO[name]; if (!spec) return;
+        const src = ac.createBufferSource(); src.buffer = buffer;
+        const gain = typeof ac.createGain === 'function' ? ac.createGain() : null;
+        if (gain) { gain.gain.value = spec[1]; src.connect(gain); gain.connect(ac.destination); }
+        else src.connect(ac.destination);
+        src.start(0);
+      } catch { /* 出不了声不影响互动 */ }
+    }
     function playPokeSound(name) {
       if (!pokeSoundOn()) return;
+      const spec = POKE_AUDIO[name]; if (!spec) return;
       try {
-        const spec = POKE_AUDIO[name]; if (!spec) return;
+        const ac = pokeAudioContext();
+        if (ac) {
+          const buffer = pokeAudioBuffers[name];
+          if (buffer) { playPokeBuffer(name, buffer, ac); return; }
+          // 预解码还没完成（比如页面刚打开就点）：等它解好再播完整的一声，绝不放半截。
+          void loadPokeAudio(name).then((loaded) => { if (loaded && pokeSoundOn()) playPokeBuffer(name, loaded, pokeAudioContext() || ac); });
+          return;
+        }
+      } catch { /* 退回 HTMLAudio */ }
+      try { // Web Audio 不可用时的兜底
         const a = new Audio(`${API}/asset/poke/${spec[0]}`);
         a.preload = 'auto'; a.volume = spec[1];
         const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
       } catch { /* 出不了声不影响互动 */ }
+    }
+    function primePokeAssets() {
+      if (pokeAssetsPrimed) return;
+      pokeAssetsPrimed = true;
+      try {
+        for (const name of Object.keys(POKE_AUDIO)) void loadPokeAudio(name);
+        fetch(`${API}/asset/poke/explosion.webm`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => {});
+      } catch { /* ignore */ }
     }
     function clearPokeTimers() { for (const t of pokeTimers) clearTimeout(t); pokeTimers = []; }
     function removePokeStage() {
@@ -4447,6 +4506,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       const v = document.createElement('video');
       v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.preload = 'auto'; v.src = `${API}/asset/poke/explosion.webm`;
+      v.playbackRate = POKE_ANIM_RATE;   // 在 1.3× 基础上再快 50%（1.95×）；音效独立播放，不改音调
       v.style.cssText = `position:absolute;left:${Math.round(x - OX * W)}px;top:${Math.round(y - OY * H)}px;width:${Math.round(W)}px;height:${Math.round(H)}px;object-fit:fill;pointer-events:none;`;
       // 一点暖色冲击光，让爆炸从鱼身上亮起来；它很快淡掉，不遮后面的烟。
       const flash = document.createElement('div');
@@ -4462,11 +4522,12 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       pokeTimers.push(setTimeout(() => { try { stage.style.opacity = '0'; } catch { /* ignore */ } }, POKE_REAPPEAR_MS - 120));
       pokeTimers.push(setTimeout(() => { try { v.pause(); } catch { /* ignore */ } try { stage.remove(); } catch { /* ignore */ } if (pokeStage === stage) pokeStage = null; }, POKE_BOOM_MS));
     }
-    function startPokeBoom(f) {
+    function startPokeBoom(f, atNow) {
       if (pokeBusy) return;
       pokeBusy = true;
       clearPokeTimers();
       pokeClicks = []; pokeNextFart = 0; pokeLastAt = 0;
+      pokeBoomReadyAt = (atNow || pokeNowMs()) + POKE_BOOM_CD_MS;   // 冷却从炸开这一下开始算
       let at = null; try { at = fishMouth(); } catch { /* ignore */ }
       if (!at) at = { x: innerWidth / 2, y: innerHeight / 2 };
       playPokeSound('boom');
@@ -4474,29 +4535,42 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       showPokeExplosion(at.x, at.y);
       // 手动爆炸也是成就：静音/安静档照样能解锁。
       try { const d = dex || window.__dshAquarium?.dex?.(); if (d?.recordPoke) { d.recordPoke(); d.toastSoon?.(POKE_REAPPEAR_MS + 500); } } catch { /* ignore */ }
-      // 烟快散的时候，她满脸不乐意地从灰里回来补一句。
+      // 烟快散的时候，她满脸不乐意地从灰里回来补一句；最后的笑声只是偶尔带上，
+      // 而且要等 say 的 onSpoke（整句话逐字写完）之后才响，不再抢在台词前面。
+      const laughWanted = Math.random() < POKE_LAUGH_CHANCE;
       pokeTimers.push(setTimeout(() => {
         try {
           const cur = ensureFish();
-          if (cur) cur.say('pokeBoom');   // 直接从隐藏状态 say 出来（first=!shown()）；不要先 rest()，否则会把攒着的饱腹度台词插进来抢戏
+          if (cur) {
+            // 直接从隐藏状态 say 出来（first=!shown()）；不要先 rest()，否则会把攒着的饱腹度台词插进来抢戏
+            cur.say('pokeBoom', laughWanted ? { onSpoke: () => { try { playPokeSound('laugh'); } catch { /* ignore */ } } } : undefined);
+          }
         } catch { /* ignore */ }
       }, POKE_REAPPEAR_MS));
       pokeTimers.push(setTimeout(() => { pokeBusy = false; }, POKE_BOOM_MS + 60));
     }
+    function pokeNowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
     function handleFishPoke() {
       if (!pokeEnabled() || pokeBusy) return;
-      const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-      if (now - pokeLastAt > POKE_WINDOW_MS) { pokeClicks = []; pokeNextFart = 0; }
+      const now = pokeNowMs();
+      if (now - pokeLastAt > POKE_RATE_WINDOW_MS) { pokeClicks = []; pokeNextFart = 0; }
       pokeLastAt = now;
       pokeClicks.push(now);
-      pokeClicks = pokeClicks.filter((t) => now - t <= POKE_WINDOW_MS);
+      pokeClicks = pokeClicks.filter((t) => now - t <= POKE_RATE_WINDOW_MS);
       const streak = pokeClicks.length;
-      if (streak >= POKE_BOOM_CLICKS) { startPokeBoom(fish); return; }
+      // 真正的「频率」：最近窗口里相邻点击的平均速率（次/秒），不只是数够四下。
+      const span = streak > 1 ? pokeClicks[streak - 1] - pokeClicks[0] : 0;
+      const rateHz = span > 0 ? ((streak - 1) * 1000) / span : 0;
+      if (streak >= POKE_BOOM_CLICKS && rateHz >= POKE_BOOM_RATE && now >= pokeBoomReadyAt) { startPokeBoom(fish, now); return; }
+      // 点击频率到了：普通的「吱」换成更尖的高音版（快节奏时不放屁）。
+      const sharp = rateHz >= POKE_SQUEAK_SHARP_RATE;
+      if (sharp) { playPokeSound('squeakHigh'); return; }
+      // 只有慢速连点才会「噗」：同一串里只在第 3 下噗，之后还是普通吱。
       if (streak >= 2) {
-        if (!pokeNextFart) pokeNextFart = 3 + (Math.random() < .5 ? 0 : 1);
+        if (!pokeNextFart) pokeNextFart = 3;
         if (streak === pokeNextFart) {
           playPokeSound('fart');
-          pokeNextFart += 2 + (Math.random() < .5 ? 0 : 1);
+          pokeNextFart = 0;
           return;
         }
       }
@@ -8984,6 +9058,8 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
         { id: 'wait_100h', name: '一百个小时', desc: '她一共等了你 100 小时。', icon: 'happy', rarity: 'rare', prog: (d) => [Math.floor(d.stats.waitedMs / H), 100] },
         { id: 'late', name: '凌晨还没睡', desc: '凌晨两点到五点之间回来，被她看到了。', icon: 'half', rarity: 'rare', hidden: true, test: (d) => d.stats.late >= 1 },
         { id: 'poked', name: '你手欠是吧？', desc: '把小胖鱼戳到爆炸。', icon: 'shock', rarity: 'rare', hidden: true, test: (d) => (Number(d.stats.poked) || 0) >= 1 },
+        { id: 'poked_166', name: '手欠成瘾', desc: '把小胖鱼戳到爆炸 166 次。', icon: 'angry', rarity: 'rare', prog: (d) => [Math.min(166, Number(d.stats.poked) || 0), 166] },
+        { id: 'poked_1666', name: '手欠成精', desc: '把小胖鱼戳到爆炸 1666 次。', icon: 'sulk', rarity: 'legendary', prog: (d) => [Math.min(1666, Number(d.stats.poked) || 0), 1666] },
         // 五位小伙伴的专属成就（用他们的表情包）
         { id: 'helper_xiaoke', name: '小克搭把手', desc: '小克帮忙拉上了黎曼猜想。', icon: 'g_xiaoke_happy', rarity: 'rare', test: (d) => !!(d.big && d.big.riemann) },
         { id: 'helper_gpt6', name: 'GPT6 的湍流', desc: 'GPT6 帮忙拉上了 NS 方程。', icon: 'g_gpt6_happy', rarity: 'rare', test: (d) => !!(d.big && d.big.ns) },
@@ -10625,7 +10701,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       prefs: {
         assistantBubble: { get: assistantBubbleOn, set: (v) => { lsWrite(ASSISTANT_BUBBLE_ON_KEY, v ? '' : '0'); try { document.documentElement.dataset.dshAqAssistantBubble = v ? 'on' : 'off'; } catch { /* ignore */ } } },
         fish: { get: fishEnabled, set: setFishEnabled },
-        poke: { get: pokeEnabled, set: (v) => lsWrite(POKE_ON_KEY, v ? '' : '0') },
+        poke: { get: pokeEnabled, set: (v) => lsWrite(POKE_ON_KEY, v ? '1' : '0') },
         pokeSound: { get: () => lsRead(POKE_SOUND_KEY) !== '0', set: (v) => lsWrite(POKE_SOUND_KEY, v ? '1' : '0') },
         toss: { get: tossEnabled, set: setTossEnabled },
         peek: { get: peekEnabled, set: setPeekEnabled },
@@ -12501,12 +12577,14 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
   const LINES = {
     // ── 戳到爆炸后的台词；由宿主 say('pokeBoom') 直接指定，不走频率规则 ──
     pokeBoom: [
-      { t: '你最好有事。', w: 7 },
-      { t: '手给你剁了。', w: 2 },
-      { t: '你赔我发型。', w: 2 },
+      { t: '你最好有事。', w: 6 },
+      { r: '再多一眼看一眼', l: '就会爆炸~🐔', w: 5, gap: 220 },
+      { cols: ['bababab', 'abababa', 'bababab', 'a~boy'], w: 4, gap: 90 },
       { t: '再戳就报警了。', w: 1 },
-      { t: '本鱼在午睡。', w: 1 },
-      { t: '真当鱼没脾气？', w: 1 },
+      { t: '发生甚么事了？', w: 3 },
+      { r: '你干嘛~哈哈~', l: '哎哟~~~~', w: 3, gap: 180 },
+      { r: '已老实，', l: '求放过。', w: 3, gap: 160 },
+      { t: '我真炸了。', w: 3 },
     ],
     // 小胖鱼 = 对讲机：这里面每一句都是玻璃后面大肥鱼的第一人称原话；
     // 不要写成“她又在……”第三人称转述/吐槽；每列 ≤7 字。
@@ -12780,17 +12858,17 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     const shown = () => fish.classList.contains('on') && !fish.classList.contains('out');
 
     const api = {
-      // say：一定说话。o.quiet = 只换表情；o.line = 指定一句（{ t } 或 { r, l }）
+      // say：一定说话。o.quiet = 只换表情；o.line = 指定一句（{ t } 或 { r, l }）；o.onSpoke = 整句话逐字写完时回调
       say(name, o) { o = o || {}; if (!lines[name] && !o.line) return api; if (patrolling) stopPatrol();
         // back-paper 顶掉普通 back：跨档那句（tierQ）不在这条路上消费，留到下一次回来
         if (name === 'back-paper') holdTier = true; const L = o.quiet ? null : o.line ? Object.assign({ gap: 0 }, norm(o.line), { cols: norm(o.line).cols.map(fill) }) : pick(name, typeof o.retry === 'function');
         { const sig = name + '|' + (L ? L.cols.join('\u0001') : ''), now = Date.now(); if (sig === lastSaySig && now - lastSayAt < 1600) return api; lastSaySig = sig; lastSayAt = now; }
         clear(); disarm(); if (name !== 'nightBusy' && name !== 'slow') nightPair = false; /* 深夜等太久插一句 slow 不算打断 */ const first = !shown(), lying = tk === 1, g = place(), B = beh(name); state = name;
         if (first) { w = BW(); h = 60; k = 1; vw = vh = vk = 0; }
-        if (g < 132 || !L) { flop(name, first ? 'in' : B.m === 'mad' ? 'swell' : B.m === 'shy' ? 'jig' : 'plop'); after(name, 0, true); if (typeof o.retry === 'function') arm(o.retry, 300); }   // 连续报错时不重复念台词，晕乎乎地等你戳   // 空白太窄或这次不说话：不抻长，只换表情
+        if (g < 132 || !L) { flop(name, first ? 'in' : B.m === 'mad' ? 'swell' : B.m === 'shy' ? 'jig' : 'plop'); after(name, 0, true); if (typeof o.retry === 'function') arm(o.retry, 300); if (typeof o.onSpoke === 'function') later(o.onSpoke, 60); }   // 连续报错时不重复念台词，晕乎乎地等你戳   // 空白太窄或这次不说话：不抻长，只换表情
         else { txt.style.opacity = 0; look(name, false); if (B.m === 'sad') fish.classList.add('shrink');
           anim((first ? 'in' : lying ? 'up' : B.a || (cls(name) === 'busy' ? 'drift' : 'hop')) + ' puff');
-          const go = () => { const d = write(name, L, lying ? 300 : 170); after(name, d); if (L.fx === 'retry') arm(o.retry, d); }; RM.matches ? go() : later(go, lying ? 90 : 130); }
+          const go = () => { const d = write(name, L, lying ? 300 : 170); after(name, d); if (typeof o.onSpoke === 'function') later(o.onSpoke, d + 180); if (L.fx === 'retry') arm(o.retry, d); }; RM.matches ? go() : later(go, lying ? 90 : 130); }
         opt.onState && opt.onState(name, !!L); return api; },
       // event：按频率规则决定说不说。busy/back 在深夜（默认 0–5 点）每晚换一次夜间台词。返回 true = 说了话
       // 深夜成对出现：busy 说了「陪你就是了」，紧接着的 back 才说「快睡」；中途被停止、报错就作废
@@ -16205,7 +16283,9 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       function applyLevel(id) {
         const l = LEVELS.find((x) => x.id === id); if (!l) return;
         for (const [k, v] of Object.entries(l.set)) writePref(k, v);
-        writePref('pokeSound', l.id !== 'quiet');   // 安静档默认静音；陪伴/热闹恢复声音
+        // 安静档默认把整个「手欠」彩蛋（吱/放屁/爆炸）和声音都关掉；之后仍可在互动里单独手动打开
+        writePref('poke', l.id !== 'quiet');
+        writePref('pokeSound', l.id !== 'quiet');
       }
 
       // ── 样式 ──────────────────────────────────────────────────────────
@@ -16673,8 +16753,8 @@ html.dsh-phone-hide #dsh-aq-lamp.k-done{opacity:0;pointer-events:none}
           act: () => h('div', { className: 'aq-page' },
             needStates ? h('div', { className: 'aq-note' }, h('span', null, '她现在没有跟着对话动，下面大部分互动不会出现。'), h(Btn, { kind: 'main', onClick: () => save({ enabled: true, states: true }, true) }, '让她动起来')) : null,
             h(Sec, { t: '你在的时候' }, sw('fish', '小胖鱼', '右下角会说话的那团，可以拖走。'),
-              sw('poke', '戳小胖鱼会吱、爆炸', '普通点点：吱；连续点：偶尔放个屁；疯狂连戳：BOOM！还能解锁成就。关掉只剩原来的抖一抖。'),
-              sw('pokeSound', '戳小胖鱼的声音', '安静模式默认关闭；不想听爆炸声也可以单独关。', { disabled: !prefs.poke }),
+              sw('poke', '戳小胖鱼', '小胖鱼会爆炸。'),
+              sw('pokeSound', '小胖鱼的声音', '安静模式默认关闭。', { disabled: !prefs.poke }),
               sw('lamp', '任务状态灯', '要你批准、出错、跑完时，输入框上会贴一张小票。'), sw('peek', '打字时凑近偷看')),
             h(Sec, { t: '你闲着的时候' }, sw('phoneIdle', '自己玩手机'), sw('proactive', '举手机提醒你', '早、中、晚各最多一次，比如「该睡了」。'),
               h(Row, { t: '在玻璃上留言' }, h(Seg, { label: '玻璃留言频率', value: prefs.note, options: [[0, '不写'], [0.06, '偶尔'], [0.2, '常写']], onChange: (v) => pref('note', v) }))),
@@ -16872,9 +16952,9 @@ html.dsh-phone-hide #dsh-aq-lamp.k-done{opacity:0;pointer-events:none}
         AquariumSettings,
         apply(ctx, isFresh) {
           try {
-            if (ls.get('dsh-aquarium:poke-sound') == null) {
-              ls.set('dsh-aquarium:poke-sound', levelOf(readPrefs()) === 'quiet' ? '0' : '1');
-            }
+            const q = levelOf(readPrefs()) === 'quiet' ? '0' : '1';
+            if (ls.get('dsh-aquarium:poke-sound') == null) ls.set('dsh-aquarium:poke-sound', q);
+            if (ls.get('dsh-aquarium:poke-on') == null) ls.set('dsh-aquarium:poke-on', q);
           } catch { /* ignore */ }
           ctx.effect(() => {
             const st = document.createElement('style'); st.id = 'dsh-aq-house-css'; st.textContent = CSS;
