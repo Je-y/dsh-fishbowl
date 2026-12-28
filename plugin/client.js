@@ -7861,6 +7861,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
     let peekForced = false;
     let peekAutoBackTimer = 0;
     let lastPeekPasteSay = 0;
+    let peekBeforeInputAt = 0;   // DSH 0.4 的 Lexical 编辑器会取消 beforeinput 自行应用文字，可能不再派发 input
 
     function peekEnabled() { return peekAllowed; }
     function clearPeekTimer() { if (peekAutoBackTimer) { clearTimeout(peekAutoBackTimer); peekAutoBackTimer = 0; } }
@@ -8035,9 +8036,22 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       const el = composerElFrom(e); if (!el) return;
       if (peekComposing || e.isComposing) return;
       if (Date.now() - peekCompEndAt < 250) return;   // compositionend 那一拍统一算
+      if (Date.now() - peekBeforeInputAt < 80) return; // beforeinput 那条路已经排了延迟计数，别重复算
       const it = String(e.inputType || '');
       if (Date.now() < peekPastedUntil || /paste|drop/i.test(it)) { syncPeekLen(el); return; }
       peekCountEdit(el);
+    }
+    function onPeekBeforeInput(e) {
+      const el = composerElFrom(e); if (!el) return;
+      if (peekComposing || e.isComposing) return;
+      if (Date.now() - peekCompEndAt < 250) return;
+      const it = String(e.inputType || '');
+      const pasted = Date.now() < peekPastedUntil || /paste|drop/i.test(it);
+      peekBeforeInputAt = Date.now();
+      // beforeinput 时 DOM 还是旧文字；等编辑器应用完这一拍再读长度，delta 才算得出来。
+      setTimeout(() => {
+        try { if (el.isConnected) { if (pasted) syncPeekLen(el); else peekCountEdit(el); } } catch { /* ignore */ }
+      }, 0);
     }
     function onPeekPaste(e) {
       const el = composerElFrom(e); if (!el) return;
@@ -8068,6 +8082,7 @@ trails(DROPS, tg); trails(DROPS_REL, tr);
       try {
         document.addEventListener('compositionstart', onPeekCompStart, true);
         document.addEventListener('compositionend', onPeekCompEnd, true);
+        document.addEventListener('beforeinput', onPeekBeforeInput, true);
         document.addEventListener('input', onPeekInput, true);
         document.addEventListener('paste', onPeekPaste, true);
         document.addEventListener('keydown', onPeekKey, true);
