@@ -1,0 +1,24 @@
+# DSH / Node
+node_modules/
+**/node_modules/
+
+# 本地临时与调试产物（不属于发布源码）
+_tmp/
+plugin/*.bak
+plugin/*.bak-*
+*.log
+
+# 本地大素材：壁纸片段、字体、图库原片、媒体源
+# 不进 Git；它们会随「素材包」分发，或保留在本机工作目录里
+plugin/assets/segments/
+plugin/assets/fonts/
+plugin/assets/gallery/
+plugin/media/
+
+# 只给本地改插件的人看的开发文档，不随公开仓库分发
+plugin/internal/
+
+# 打包 / 发布临时输出（Release 上传的是产物，不提交进仓库）
+dist/
+*.tgz
+*.tar.gz
